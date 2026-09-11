@@ -1,7 +1,17 @@
 ---
-title: "website"
+title: "Jason Hou"
+about:
+  template: jolla
+  image: images/profile.jpg
 ---
 
-This is a Quarto website.
 
-To learn more about Quarto websites visit <https://quarto.org/docs/websites>.
+
+
+My name is Jason, I am from Taiwan but I did my highschool in Vancover 
+and university in Toronto. I enjoy watching Blue Jays baseball and golf
+ during my free time. I studied Statisic at University of Toronto Scarborough.
+ My goal for completing the MDS-CL program is prepare me to become a Data Scientist 
+ in the future.  
+
+

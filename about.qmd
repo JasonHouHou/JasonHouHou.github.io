@@ -1,5 +1,23 @@
 ---
-title: "About"
+title: "About ME!!"
 ---
 
-About this site
+## My Backgroud 
+
+I spent my first 13 years in Taiwan and moved to Vancouver after elementry school. 
+I did my highschool near UBC and moved to Toronto for University. 
+ 
+## Work Experience
+I had two interships, I worked for Ministy of Education in Ontario and a supply chain company called Celestica. 
+At Ministry of Education, I worked as a IT QA Assistant, which I helped clean data and create weekly dashboards using Excel.
+At Celestica, I worked as a Data Analyst, which I used SQL, Python, Power BI, and Excel to create monthly dashboards and presented to stakeholders.
+
+## Why Data Science
+I studied statistical machine learning and data science during my undergrad at University of Toronto, 
+where I enjoy finding insighs and making predictions using data. In addition, 
+I was interested in applying natual landguage processing (NLP) in the working field. 
+I remembered when I was working for Celestica, I had to feature engineer a free text column called comments, 
+which is difficult to extract usful information. I believed we can apply NLP to help get usefull information to help with feature engineering.
+
+## Outside of Data Science
+I enjoy watching Blue Jays baseball, Formula 1, and I enjoy golfing. 
