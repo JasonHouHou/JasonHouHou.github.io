@@ -7,7 +7,7 @@ date: 2026-09-10
 ![Studying at the IKB Learning Centre on UBC](mds_study_photo.jpg)
 
 During our second day at orientation, I found out that there were three other Taiwanese students in our MDS-CL cohort. 
-We been going to classes, having lunch, and Studying together on campus. 
+We been going to classes, having lunch, and studying together on campus. 
 
 The first week's class material wasn't very difficult for me. I had some prior experience with Python, R, and statistic 
 during my undergrad. I was able to keep up with all the course material without too much stress.

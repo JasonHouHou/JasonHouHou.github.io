@@ -1,0 +1,58 @@
+[
+  {
+    "objectID": "blog.html",
+    "href": "blog.html",
+    "title": "Blog",
+    "section": "",
+    "text": "My First Week in MDS-CL\n\n\n\n\n\n\n\n\nSep 10, 2026\n\n\nJason Hou\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Jason Hou",
+    "section": "",
+    "text": "My name is Jason, I am from Taiwan but I did my highschool in Vancover and university in Toronto. I enjoy watching Blue Jays baseball and golf during my free time. I studied Statisic at University of Toronto Scarborough. My goal for completing the MDS-CL program is prepare me to become a Data Scientist in the future."
+  },
+  {
+    "objectID": "posts/first-weeks/index.html",
+    "href": "posts/first-weeks/index.html",
+    "title": "My First Week in MDS-CL",
+    "section": "",
+    "text": "Studying at the IKB Learning Centre on UBC\n\n\nDuring our second day at orientation, I found out that there were three other Taiwanese students in our MDS-CL cohort. We been going to classes, having lunch, and studying together on campus.\nThe first week’s class material wasn’t very difficult for me. I had some prior experience with Python, R, and statistic during my undergrad. I was able to keep up with all the course material without too much stress.\nI was quite surprised with the aount of course work we had in the program. I knew we have labs assignments due every week, but some courses requires to watch pre-lecture videos, pre-lecture reading, and completes worksheets after each lectures, which I was not epecting."
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About ME!!",
+    "section": "",
+    "text": "I spent my first 13 years in Taiwan and moved to Vancouver after elementry school. I did my highschool near UBC and moved to Toronto for University."
+  },
+  {
+    "objectID": "about.html#my-backgroud",
+    "href": "about.html#my-backgroud",
+    "title": "About ME!!",
+    "section": "",
+    "text": "I spent my first 13 years in Taiwan and moved to Vancouver after elementry school. I did my highschool near UBC and moved to Toronto for University."
+  },
+  {
+    "objectID": "about.html#work-experience",
+    "href": "about.html#work-experience",
+    "title": "About ME!!",
+    "section": "Work Experience",
+    "text": "Work Experience\nI had two interships, I worked for Ministy of Education in Ontario and a supply chain company called Celestica. At Ministry of Education, I worked as a IT QA Assistant, which I helped clean data and create weekly dashboards using Excel. At Celestica, I worked as a Data Analyst, which I used SQL, Python, Power BI, and Excel to create monthly dashboards and presented to stakeholders."
+  },
+  {
+    "objectID": "about.html#why-data-science",
+    "href": "about.html#why-data-science",
+    "title": "About ME!!",
+    "section": "Why Data Science",
+    "text": "Why Data Science\nI studied statistical machine learning and data science during my undergrad at University of Toronto, where I enjoy finding insighs and making predictions using data. In addition, I was interested in applying natual landguage processing (NLP) in the working field. I remembered when I was working for Celestica, I had to feature engineer a free text column called comments, which is difficult to extract usful information. I believed we can apply NLP to help get usefull information to help with feature engineering."
+  },
+  {
+    "objectID": "about.html#outside-of-data-science",
+    "href": "about.html#outside-of-data-science",
+    "title": "About ME!!",
+    "section": "Outside of Data Science",
+    "text": "Outside of Data Science\nI enjoy watching Blue Jays baseball, Formula 1, and I enjoy golfing."
+  }
+]
