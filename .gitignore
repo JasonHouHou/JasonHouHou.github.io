@@ -1,4 +1,7 @@
 /.quarto/
 **/*.quarto_ipynb
-.DS_Store
+.quarto/
 _site/
+.DS_Store
+.venv/
+renv/library/

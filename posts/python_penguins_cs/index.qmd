@@ -1,0 +1,108 @@
+---
+title: Identify a Penguin by Its Bill Length (Python)
+author: "Jason Hou"
+date: 2026-09-24
+---
+
+## Introduction
+
+> Research Question: Can we distinguish penguin species based on bill length?  
+> This analysis explores the Palmer Penguins dataset to examine how bill length varies across penguin species and whether other characteristics, such as sex and body mass, are related to bill length.
+>
+> Data: [Palmer Penguins](https://allisonhorst.github.io/palmerpenguins/), Palmer Station Antarctica LTER.
+
+## Load Libraries
+
+```{python}
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+```
+
+## The Penguins Dataset
+
+```{python}
+penguins = sns.load_dataset("penguins")
+
+penguins.head()
+```
+
+## Data Cleaning (Remove NAs)
+
+```{python}
+clean_penguins = penguins.dropna()
+
+clean_penguins.head()
+```
+
+```{python}
+print("Original number of rows:", len(penguins))
+print("Number of rows after removing NAs:", len(clean_penguins))
+```
+
+## Graphs
+
+### Is There a Difference in Bill Length Among Penguin Species?
+
+```{python}
+#| label: fig-bill-length-species
+#| fig-cap: "Distribution of bill length across penguin species."
+
+sns.boxplot(
+    data=clean_penguins,
+    x="species",
+    y="bill_length_mm",
+    hue="species"
+)
+
+plt.xlabel("Species")
+plt.ylabel("Bill Length (mm)")
+plt.title("Bill Length by Penguin Species")
+plt.show()
+```
+
+> From the boxplot above, Adelie penguins generally have shorter bills than Chinstrap and Gentoo penguins. However, the bill lengths of Chinstrap and Gentoo penguins overlap considerably, making them more difficult to distinguish using bill length alone.
+
+### Is There a Difference in Bill Length Between Sexes?
+
+```{python}
+#| label: fig-bill-length-sex
+#| fig-cap: "Distribution of bill length by sex across penguin species."
+
+sns.catplot(
+    data=clean_penguins,
+    x="sex",
+    y="bill_length_mm",
+    hue="sex",
+    col="species",
+    kind="box"
+)
+
+plt.show()
+```
+
+> Across all three penguin species, males generally have longer bills than females. This suggests that sex may also be an important factor when using bill length to distinguish penguins.
+
+### Is There a Relationship Between Bill Length and Body Mass?
+
+```{python}
+#| label: fig-bill-length-mass
+#| fig-cap: "Relationship between bill length and body mass across penguin species."
+
+sns.lmplot(
+    data=clean_penguins,
+    x="body_mass_g",
+    y="bill_length_mm",
+    hue="species"
+)
+
+plt.xlabel("Body Mass (g)")
+plt.ylabel("Bill Length (mm)")
+plt.show()
+```
+
+> For all three species, the fitted lines suggest a positive association between body mass and bill length: penguins with greater body mass tend to have longer bills. An interesting observation is that Chinstrap penguins tend to have relatively long bills despite having lower body mass than Gentoo penguins. Gentoo penguins generally have greater body mass, suggesting that body mass may provide additional information for distinguishing Gentoo from Chinstrap penguins.
+
+## Conclusion
+
+> The analysis suggests that bill length is useful for distinguishing Adelie penguins from Chinstrap and Gentoo penguins, as Adelie penguins generally have shorter bills. However, bill length alone is less effective for distinguishing between Chinstrap and Gentoo penguins because their bill-length distributions overlap. Body mass provides additional information, as Gentoo penguins tend to have substantially greater body mass than Chinstrap penguins. Therefore, using multiple characteristics, such as bill length and body mass, may be more effective for distinguishing among the three penguin species.

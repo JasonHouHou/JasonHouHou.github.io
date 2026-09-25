@@ -4,7 +4,7 @@
     "href": "blog.html",
     "title": "Blog",
     "section": "",
-    "text": "My First Week in MDS-CL\n\n\n\n\n\n\n\n\nSep 10, 2026\n\n\nJason Hou\n\n\n\n\n\nNo matching items"
+    "text": "Identify a Penguin by Its Bill Length (R)\n\n\n\n\n\n\n\n\nSep 25, 2026\n\n\nJason Hou\n\n\n\n\n\n\n\n\n\n\n\n\nIdentify a Penguin by Its Bill Length (Python)\n\n\n\n\n\n\n\n\nSep 24, 2026\n\n\nJason Hou\n\n\n\n\n\n\n\n\n\n\n\n\nMy First Week in MDS-CL\n\n\n\n\n\n\n\n\nSep 10, 2026\n\n\nJason Hou\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "index.html",
@@ -14,11 +14,109 @@
     "text": "My name is Jason, I am from Taiwan but I did my highschool in Vancover and university in Toronto. I enjoy watching Blue Jays baseball and golf during my free time. I studied Statisic at University of Toronto Scarborough. My goal for completing the MDS-CL program is prepare me to become a Data Scientist in the future."
   },
   {
+    "objectID": "posts/r_penguins_cs/index.html",
+    "href": "posts/r_penguins_cs/index.html",
+    "title": "Identify a Penguin by Its Bill Length (R)",
+    "section": "",
+    "text": "Research Question: Can we distinguish penguin species based on bill length?\nThis analysis explores the Palmer Penguins dataset to examine how bill length varies across penguin species and whether other characteristics, such as sex and body mass, are related to bill length.\nData: Palmer Penguins, Palmer Station Antarctica LTER."
+  },
+  {
+    "objectID": "posts/r_penguins_cs/index.html#introduction",
+    "href": "posts/r_penguins_cs/index.html#introduction",
+    "title": "Identify a Penguin by Its Bill Length (R)",
+    "section": "",
+    "text": "Research Question: Can we distinguish penguin species based on bill length?\nThis analysis explores the Palmer Penguins dataset to examine how bill length varies across penguin species and whether other characteristics, such as sex and body mass, are related to bill length.\nData: Palmer Penguins, Palmer Station Antarctica LTER."
+  },
+  {
+    "objectID": "posts/r_penguins_cs/index.html#load-libraries",
+    "href": "posts/r_penguins_cs/index.html#load-libraries",
+    "title": "Identify a Penguin by Its Bill Length (R)",
+    "section": "Load Libraries",
+    "text": "Load Libraries\n\nlibrary(tidyverse)\nlibrary(palmerpenguins)\nlibrary(knitr)"
+  },
+  {
+    "objectID": "posts/r_penguins_cs/index.html#the-penguins-dataset",
+    "href": "posts/r_penguins_cs/index.html#the-penguins-dataset",
+    "title": "Identify a Penguin by Its Bill Length (R)",
+    "section": "The Penguins Dataset",
+    "text": "The Penguins Dataset\n\npenguins |&gt; head() |&gt; kable()\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nspecies\nisland\nbill_length_mm\nbill_depth_mm\nflipper_length_mm\nbody_mass_g\nsex\nyear\n\n\n\n\nAdelie\nTorgersen\n39.1\n18.7\n181\n3750\nmale\n2007\n\n\nAdelie\nTorgersen\n39.5\n17.4\n186\n3800\nfemale\n2007\n\n\nAdelie\nTorgersen\n40.3\n18.0\n195\n3250\nfemale\n2007\n\n\nAdelie\nTorgersen\nNA\nNA\nNA\nNA\nNA\n2007\n\n\nAdelie\nTorgersen\n36.7\n19.3\n193\n3450\nfemale\n2007\n\n\nAdelie\nTorgersen\n39.3\n20.6\n190\n3650\nmale\n2007"
+  },
+  {
+    "objectID": "posts/r_penguins_cs/index.html#data-cleaning-remove-nas",
+    "href": "posts/r_penguins_cs/index.html#data-cleaning-remove-nas",
+    "title": "Identify a Penguin by Its Bill Length (R)",
+    "section": "Data Cleaning (Remove NAs)",
+    "text": "Data Cleaning (Remove NAs)\n\nclean_penguins &lt;- penguins |&gt; drop_na()\nclean_penguins |&gt; head() |&gt; kable()\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nspecies\nisland\nbill_length_mm\nbill_depth_mm\nflipper_length_mm\nbody_mass_g\nsex\nyear\n\n\n\n\nAdelie\nTorgersen\n39.1\n18.7\n181\n3750\nmale\n2007\n\n\nAdelie\nTorgersen\n39.5\n17.4\n186\n3800\nfemale\n2007\n\n\nAdelie\nTorgersen\n40.3\n18.0\n195\n3250\nfemale\n2007\n\n\nAdelie\nTorgersen\n36.7\n19.3\n193\n3450\nfemale\n2007\n\n\nAdelie\nTorgersen\n39.3\n20.6\n190\n3650\nmale\n2007\n\n\nAdelie\nTorgersen\n38.9\n17.8\n181\n3625\nfemale\n2007\n\n\n\n\npenguins |&gt; nrow() \n\n[1] 344\n\nclean_penguins |&gt; nrow()\n\n[1] 333\n\ncat(\"Original number of rows:\", nrow(penguins), \"\\n\")\n\nOriginal number of rows: 344 \n\ncat(\"Number of rows after removing NAs:\", nrow(clean_penguins), \"\\n\")\n\nNumber of rows after removing NAs: 333"
+  },
+  {
+    "objectID": "posts/r_penguins_cs/index.html#graphs",
+    "href": "posts/r_penguins_cs/index.html#graphs",
+    "title": "Identify a Penguin by Its Bill Length (R)",
+    "section": "Graphs",
+    "text": "Graphs\n\nIs There a Difference in Bill Length Among Penguin Species?\n\nclean_penguins |&gt; \n    ggplot(aes(x = species, y = bill_length_mm, col = species)) +\n    geom_boxplot() +\n    labs(x = \"Species\", y = \"Bill Length (mm)\", col = \"Species\",\n    title = \"Bill Length by Penguin Species\")\n\n\n\n\n\n\n\nFigure 1: Distribution of bill length across penguin species.\n\n\n\n\n\n\nFrom the boxplot above, Adelie penguins generally have shorter bills than Chinstrap and Gentoo penguins. However, the bill lengths of Chinstrap and Gentoo penguins overlap considerably, making them more difficult to distinguish using bill length alone.\n\n\n\nIs There a Difference in Bill Length Among Sex?\n\nclean_penguins |&gt; \n    ggplot(aes(x = sex, y = bill_length_mm, col = sex)) +\n    geom_boxplot() +\n    facet_grid(~species) +\n    labs(x = \"sex\", y = \"Count\", col = \"Sex\",\n    title = \"Bill Length by Sex\")\n\n\n\n\n\n\n\nFigure 2: Distribution of bill length by sex across penguin species.\n\n\n\n\n\n\nAcross all three penguin species, males generally have longer bills than females. This suggests that sex may also be an important factor when using bill length to distinguish penguins.\n\n\n\nIs There a Relationship Between Bill Length and Body Mass?\n\nclean_penguins |&gt;  \n    ggplot(aes(x = body_mass_g, y = bill_length_mm, col = species)) +\n    geom_point() +\n    geom_smooth(method = \"lm\") +\n    labs(x = \"Body Mass (g)\", y = \"Bill Length (mm)\", col = \"Species\",\n    title = \"Bill Length vs Body Mass by Species\")\n\n\n\n\nFigure 3: Relationship between bill length and body mass across penguin species.\n\n\n\n\n\nFor all three species, the fitted lines suggest a positive association between body mass and bill length: penguins with greater body mass tend to have longer bills. An interesting observation is that Chinstrap penguins tend to have relatively long bills despite having lower body mass than Gentoo penguins. Gentoo penguins generally have greater body mass, suggesting that body mass may provide additional information for distinguishing Gentoo from Chinstrap penguins."
+  },
+  {
+    "objectID": "posts/r_penguins_cs/index.html#conclusion",
+    "href": "posts/r_penguins_cs/index.html#conclusion",
+    "title": "Identify a Penguin by Its Bill Length (R)",
+    "section": "Conclusion",
+    "text": "Conclusion\n\nThe analysis suggests that bill length is useful for distinguishing Adelie penguins from Chinstrap and Gentoo penguins, as Adelie penguins generally have shorter bills. However, bill length alone is less effective for distinguishing between Chinstrap and Gentoo penguins because their bill-length distributions overlap. Body mass provides additional information, as Gentoo penguins tend to have substantially greater body mass than Chinstrap penguins. Therefore, using multiple characteristics, such as bill length and body mass, may be more effective for distinguishing among the three penguin species."
+  },
+  {
     "objectID": "posts/first-weeks/index.html",
     "href": "posts/first-weeks/index.html",
     "title": "My First Week in MDS-CL",
     "section": "",
-    "text": "Studying at the IKB Learning Centre on UBC\n\n\nDuring our second day at orientation, I found out that there were three other Taiwanese students in our MDS-CL cohort. We been going to classes, having lunch, and studying together on campus.\nThe first week’s class material wasn’t very difficult for me. I had some prior experience with Python, R, and statistic during my undergrad. I was able to keep up with all the course material without too much stress.\nI was quite surprised with the aount of course work we had in the program. I knew we have labs assignments due every week, but some courses requires to watch pre-lecture videos, pre-lecture reading, and completes worksheets after each lectures, which I was not epecting."
+    "text": "Studying at the IKB Learning Centre on UBC\n\n\nDuring our second day at orientation, I found out that there were three other Taiwanese students in our MDS-CL cohort. We been going to classes, having lunch, and studying together on campus.\nThe first week’s class material wasn’t very difficult for me. I had some prior experience with Python, R, and statistic during my undergrad. I was able to keep up with all the course material without too much stress.\nI was quite surprised with the aount of course work we had in the program. I knew we have labs assignments due every week, but some courses requires to watch pre-lecture videos, pre-lecture reading, and completes worksheets after each lectures, which I was not expecting."
+  },
+  {
+    "objectID": "posts/python_penguins_cs/index.html",
+    "href": "posts/python_penguins_cs/index.html",
+    "title": "Identify a Penguin by Its Bill Length (Python)",
+    "section": "",
+    "text": "Research Question: Can we distinguish penguin species based on bill length?\nThis analysis explores the Palmer Penguins dataset to examine how bill length varies across penguin species and whether other characteristics, such as sex and body mass, are related to bill length.\nData: Palmer Penguins, Palmer Station Antarctica LTER."
+  },
+  {
+    "objectID": "posts/python_penguins_cs/index.html#introduction",
+    "href": "posts/python_penguins_cs/index.html#introduction",
+    "title": "Identify a Penguin by Its Bill Length (Python)",
+    "section": "",
+    "text": "Research Question: Can we distinguish penguin species based on bill length?\nThis analysis explores the Palmer Penguins dataset to examine how bill length varies across penguin species and whether other characteristics, such as sex and body mass, are related to bill length.\nData: Palmer Penguins, Palmer Station Antarctica LTER."
+  },
+  {
+    "objectID": "posts/python_penguins_cs/index.html#load-libraries",
+    "href": "posts/python_penguins_cs/index.html#load-libraries",
+    "title": "Identify a Penguin by Its Bill Length (Python)",
+    "section": "Load Libraries",
+    "text": "Load Libraries\n\nimport pandas as pd\nimport seaborn as sns\nimport matplotlib.pyplot as plt"
+  },
+  {
+    "objectID": "posts/python_penguins_cs/index.html#the-penguins-dataset",
+    "href": "posts/python_penguins_cs/index.html#the-penguins-dataset",
+    "title": "Identify a Penguin by Its Bill Length (Python)",
+    "section": "The Penguins Dataset",
+    "text": "The Penguins Dataset\n\npenguins = sns.load_dataset(\"penguins\")\n\npenguins.head()\n\n\n\n\n\n\n\n\nspecies\nisland\nbill_length_mm\nbill_depth_mm\nflipper_length_mm\nbody_mass_g\nsex\n\n\n\n\n0\nAdelie\nTorgersen\n39.1\n18.7\n181.0\n3750.0\nMale\n\n\n1\nAdelie\nTorgersen\n39.5\n17.4\n186.0\n3800.0\nFemale\n\n\n2\nAdelie\nTorgersen\n40.3\n18.0\n195.0\n3250.0\nFemale\n\n\n3\nAdelie\nTorgersen\nNaN\nNaN\nNaN\nNaN\nNaN\n\n\n4\nAdelie\nTorgersen\n36.7\n19.3\n193.0\n3450.0\nFemale"
+  },
+  {
+    "objectID": "posts/python_penguins_cs/index.html#data-cleaning-remove-nas",
+    "href": "posts/python_penguins_cs/index.html#data-cleaning-remove-nas",
+    "title": "Identify a Penguin by Its Bill Length (Python)",
+    "section": "Data Cleaning (Remove NAs)",
+    "text": "Data Cleaning (Remove NAs)\n\nclean_penguins = penguins.dropna()\n\nclean_penguins.head()\n\n\n\n\n\n\n\n\nspecies\nisland\nbill_length_mm\nbill_depth_mm\nflipper_length_mm\nbody_mass_g\nsex\n\n\n\n\n0\nAdelie\nTorgersen\n39.1\n18.7\n181.0\n3750.0\nMale\n\n\n1\nAdelie\nTorgersen\n39.5\n17.4\n186.0\n3800.0\nFemale\n\n\n2\nAdelie\nTorgersen\n40.3\n18.0\n195.0\n3250.0\nFemale\n\n\n4\nAdelie\nTorgersen\n36.7\n19.3\n193.0\n3450.0\nFemale\n\n\n5\nAdelie\nTorgersen\n39.3\n20.6\n190.0\n3650.0\nMale\n\n\n\n\n\n\n\n\nprint(\"Original number of rows:\", len(penguins))\nprint(\"Number of rows after removing NAs:\", len(clean_penguins))\n\nOriginal number of rows: 344\nNumber of rows after removing NAs: 333"
+  },
+  {
+    "objectID": "posts/python_penguins_cs/index.html#graphs",
+    "href": "posts/python_penguins_cs/index.html#graphs",
+    "title": "Identify a Penguin by Its Bill Length (Python)",
+    "section": "Graphs",
+    "text": "Graphs\n\nIs There a Difference in Bill Length Among Penguin Species?\n\nsns.boxplot(\n    data=clean_penguins,\n    x=\"species\",\n    y=\"bill_length_mm\",\n    hue=\"species\"\n)\n\nplt.xlabel(\"Species\")\nplt.ylabel(\"Bill Length (mm)\")\nplt.title(\"Bill Length by Penguin Species\")\nplt.show()\n\n\n\n\n\n\n\nFigure 1: Distribution of bill length across penguin species.\n\n\n\n\n\n\nFrom the boxplot above, Adelie penguins generally have shorter bills than Chinstrap and Gentoo penguins. However, the bill lengths of Chinstrap and Gentoo penguins overlap considerably, making them more difficult to distinguish using bill length alone.\n\n\n\nIs There a Difference in Bill Length Between Sexes?\n\nsns.catplot(\n    data=clean_penguins,\n    x=\"sex\",\n    y=\"bill_length_mm\",\n    hue=\"sex\",\n    col=\"species\",\n    kind=\"box\"\n)\n\nplt.show()\n\n\n\n\n\n\n\nFigure 2: Distribution of bill length by sex across penguin species.\n\n\n\n\n\n\nAcross all three penguin species, males generally have longer bills than females. This suggests that sex may also be an important factor when using bill length to distinguish penguins.\n\n\n\nIs There a Relationship Between Bill Length and Body Mass?\n\nsns.lmplot(\n    data=clean_penguins,\n    x=\"body_mass_g\",\n    y=\"bill_length_mm\",\n    hue=\"species\"\n)\n\nplt.xlabel(\"Body Mass (g)\")\nplt.ylabel(\"Bill Length (mm)\")\nplt.show()\n\n\n\n\n\n\n\nFigure 3: Relationship between bill length and body mass across penguin species.\n\n\n\n\n\n\nFor all three species, the fitted lines suggest a positive association between body mass and bill length: penguins with greater body mass tend to have longer bills. An interesting observation is that Chinstrap penguins tend to have relatively long bills despite having lower body mass than Gentoo penguins. Gentoo penguins generally have greater body mass, suggesting that body mass may provide additional information for distinguishing Gentoo from Chinstrap penguins."
+  },
+  {
+    "objectID": "posts/python_penguins_cs/index.html#conclusion",
+    "href": "posts/python_penguins_cs/index.html#conclusion",
+    "title": "Identify a Penguin by Its Bill Length (Python)",
+    "section": "Conclusion",
+    "text": "Conclusion\n\nThe analysis suggests that bill length is useful for distinguishing Adelie penguins from Chinstrap and Gentoo penguins, as Adelie penguins generally have shorter bills. However, bill length alone is less effective for distinguishing between Chinstrap and Gentoo penguins because their bill-length distributions overlap. Body mass provides additional information, as Gentoo penguins tend to have substantially greater body mass than Chinstrap penguins. Therefore, using multiple characteristics, such as bill length and body mass, may be more effective for distinguishing among the three penguin species."
   },
   {
     "objectID": "about.html",
