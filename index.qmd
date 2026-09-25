@@ -2,16 +2,16 @@
 title: "Jason Hou"
 about:
   template: jolla
-  image: images/profile.jpg
+  image: images/profile1.jpg
 ---
 
 
 
 
-My name is Jason, I am from Taiwan but I did my highschool in Vancover 
-and university in Toronto. I enjoy watching Blue Jays baseball and golf
- during my free time. I studied Statisic at University of Toronto Scarborough.
- My goal for completing the MDS-CL program is prepare me to become a Data Scientist 
- in the future.  
+Hi! My name is Jason, and I’m originally from Taiwan. I completed high school in Vancouver before moving to Toronto, where I studied Statistics at the University of Toronto Scarborough.
+
+I am currently pursuing the Master of Data Science in Computational Linguistics (MDS-CL) at the University of British Columbia. Through the program, I hope to strengthen my skills in data science, statistics, programming, and machine learning as I work toward my goal of becoming a Data Scientist.
+
+Outside of academics, I enjoy watching Toronto Blue Jays baseball and playing golf in my free time.
 
 
