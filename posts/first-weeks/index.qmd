@@ -4,7 +4,7 @@ author: "Jason Hou"
 date: 2026-09-10
 ---
 
-![Studying at the IKB Learning Centre on UBC](mds_study_photo.jpg)
+![Studying at the IKB Learning Centre at UBC](mds_study_photo.jpg)
 
 During our second day of orientation, I found out that there were three other Taiwanese students in our MDS-CL cohort. Since then, we have been going to classes, having lunch, and studying together on campus.
 

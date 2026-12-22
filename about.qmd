@@ -1,27 +1,23 @@
 ---
-title: "About ME!!"
+title: About Me
 ---
 
-## My Background
+I grew up in Taiwan and moved to Vancouver when I was 13. After high school, I headed east to study statistics at the University of Toronto Scarborough. I’m now back in Vancouver pursuing a Master of Data Science in Computational Linguistics at the University of British Columbia.
 
-I spent the first 13 years of my life in Taiwan before moving to Vancouver after elementary school. I attended high school near UBC and later moved to Toronto to study Statistics at the University of Toronto Scarborough.
+## Work experience
 
-## Work Experience
+### Celestica
 
-I completed two internships during my undergraduate studies, working at the Ontario Ministry of Education and Celestica.
+As a **Data Analyst intern**, I used SQL, Python, Power BI and Excel to analyze data and build monthly dashboards. Presenting my findings to stakeholders taught me to explain what the numbers meant for their work.
 
-At the Ministry of Education, I worked as an IT QA Assistant, where I helped clean data and create weekly dashboards using Excel.
+### Ontario Ministry of Education
 
-At Celestica, I worked as a Data Analyst, using SQL, Python, Power BI, and Excel to analyze data and create monthly dashboards. I also had opportunities to present my findings to stakeholders, which helped me learn how to communicate data-driven insights to different audiences.
+As an **IT QA Assistant intern**, I cleaned data and created weekly dashboards in Excel.
 
-## Why Data Science?
+## Why computational linguistics?
 
-During my undergraduate studies at the University of Toronto, I studied statistical machine learning and data science and discovered that I really enjoyed finding insights and making predictions from data.
+At Celestica, I worked with a column of free-text comments. I wanted to use those comments in a model, but it was hard to turn the different ways people expressed the same idea into consistent features. That problem sparked my interest in natural language processing and led me to UBC.
 
-I also became interested in applying Natural Language Processing (NLP) to real-world problems. During my internship at Celestica, for example, I worked with a free-text column containing comments. Because the data was unstructured, extracting useful information from it for feature engineering was challenging. This experience made me interested in how NLP could be used to transform unstructured text into meaningful features and insights.
+## Outside of work
 
-This interest ultimately led me to pursue the Master of Data Science in Computational Linguistics (MDS-CL) at UBC, where I hope to strengthen my data science and NLP skills as I work toward becoming a Data Scientist.
-
-## Outside of Data Science
-
-Outside of data science, I enjoy watching the Toronto Blue Jays and Formula 1. I also enjoy playing golf in my free time.
+I follow the Toronto Blue Jays and Formula 1, and I enjoy playing golf.

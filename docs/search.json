@@ -4,70 +4,21 @@
     "href": "blog.html",
     "title": "Blog",
     "section": "",
-    "text": "Identify a Penguin by Its Bill Length (R)\n\n\n\n\n\n\n\n\nSep 25, 2026\n\n\nJason Hou\n\n\n\n\n\n\n\n\n\n\n\n\nIdentify a Penguin by Its Bill Length (Python)\n\n\n\n\n\n\n\n\nSep 24, 2026\n\n\nJason Hou\n\n\n\n\n\n\n\n\n\n\n\n\nMy First Week in MDS-CL\n\n\n\n\n\n\n\n\nSep 10, 2026\n\n\nJason Hou\n\n\n\n\n\nNo matching items"
+    "text": "My First Week in MDS-CL\n\n\n\n\n\n\n\n\nSep 10, 2026\n\n\nJason Hou\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "Jason Hou",
+    "title": "Hi, I’m Jason Hou.",
     "section": "",
-    "text": "Hi! My name is Jason, and I’m originally from Taiwan. I completed high school in Vancouver before moving to Toronto, where I studied Statistics at the University of Toronto Scarborough.\nI am currently pursuing the Master of Data Science in Computational Linguistics (MDS-CL) at the University of British Columbia. Through the program, I hope to strengthen my skills in data science, statistics, programming, and machine learning as I work toward my goal of becoming a Data Scientist.\nOutside of academics, I enjoy watching Toronto Blue Jays baseball and playing golf in my free time."
+    "text": "Data science & computational linguistics\n\n\nI’m studying computational linguistics in UBC’s Master of Data Science program. I’m especially interested in how machine learning can help us make sense of free-text comments.\nI studied statistics at the University of Toronto Scarborough and built dashboards at Celestica and the Ontario Ministry of Education.\nView my work More about me"
   },
   {
-    "objectID": "posts/r_penguins_cs/index.html",
-    "href": "posts/r_penguins_cs/index.html",
-    "title": "Identify a Penguin by Its Bill Length (R)",
-    "section": "",
-    "text": "Research Question: Can we distinguish penguin species based on bill length?\nThis analysis explores the Palmer Penguins dataset to examine how bill length varies across penguin species and whether other characteristics, such as sex and body mass, are related to bill length.\nData: Palmer Penguins, Palmer Station Antarctica LTER."
-  },
-  {
-    "objectID": "posts/r_penguins_cs/index.html#introduction",
-    "href": "posts/r_penguins_cs/index.html#introduction",
-    "title": "Identify a Penguin by Its Bill Length (R)",
-    "section": "",
-    "text": "Research Question: Can we distinguish penguin species based on bill length?\nThis analysis explores the Palmer Penguins dataset to examine how bill length varies across penguin species and whether other characteristics, such as sex and body mass, are related to bill length.\nData: Palmer Penguins, Palmer Station Antarctica LTER."
-  },
-  {
-    "objectID": "posts/r_penguins_cs/index.html#load-libraries",
-    "href": "posts/r_penguins_cs/index.html#load-libraries",
-    "title": "Identify a Penguin by Its Bill Length (R)",
-    "section": "Load Libraries",
-    "text": "Load Libraries\n\nlibrary(tidyverse)\nlibrary(palmerpenguins)\nlibrary(knitr)"
-  },
-  {
-    "objectID": "posts/r_penguins_cs/index.html#the-penguins-dataset",
-    "href": "posts/r_penguins_cs/index.html#the-penguins-dataset",
-    "title": "Identify a Penguin by Its Bill Length (R)",
-    "section": "The Penguins Dataset",
-    "text": "The Penguins Dataset\n\npenguins |&gt; head() |&gt; kable()\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nspecies\nisland\nbill_length_mm\nbill_depth_mm\nflipper_length_mm\nbody_mass_g\nsex\nyear\n\n\n\n\nAdelie\nTorgersen\n39.1\n18.7\n181\n3750\nmale\n2007\n\n\nAdelie\nTorgersen\n39.5\n17.4\n186\n3800\nfemale\n2007\n\n\nAdelie\nTorgersen\n40.3\n18.0\n195\n3250\nfemale\n2007\n\n\nAdelie\nTorgersen\nNA\nNA\nNA\nNA\nNA\n2007\n\n\nAdelie\nTorgersen\n36.7\n19.3\n193\n3450\nfemale\n2007\n\n\nAdelie\nTorgersen\n39.3\n20.6\n190\n3650\nmale\n2007"
-  },
-  {
-    "objectID": "posts/r_penguins_cs/index.html#data-cleaning-remove-nas",
-    "href": "posts/r_penguins_cs/index.html#data-cleaning-remove-nas",
-    "title": "Identify a Penguin by Its Bill Length (R)",
-    "section": "Data Cleaning (Remove NAs)",
-    "text": "Data Cleaning (Remove NAs)\n\nclean_penguins &lt;- penguins |&gt; drop_na()\nclean_penguins |&gt; head() |&gt; kable()\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nspecies\nisland\nbill_length_mm\nbill_depth_mm\nflipper_length_mm\nbody_mass_g\nsex\nyear\n\n\n\n\nAdelie\nTorgersen\n39.1\n18.7\n181\n3750\nmale\n2007\n\n\nAdelie\nTorgersen\n39.5\n17.4\n186\n3800\nfemale\n2007\n\n\nAdelie\nTorgersen\n40.3\n18.0\n195\n3250\nfemale\n2007\n\n\nAdelie\nTorgersen\n36.7\n19.3\n193\n3450\nfemale\n2007\n\n\nAdelie\nTorgersen\n39.3\n20.6\n190\n3650\nmale\n2007\n\n\nAdelie\nTorgersen\n38.9\n17.8\n181\n3625\nfemale\n2007\n\n\n\n\npenguins |&gt; nrow() \n\n[1] 344\n\nclean_penguins |&gt; nrow()\n\n[1] 333\n\ncat(\"Original number of rows:\", nrow(penguins), \"\\n\")\n\nOriginal number of rows: 344 \n\ncat(\"Number of rows after removing NAs:\", nrow(clean_penguins), \"\\n\")\n\nNumber of rows after removing NAs: 333"
-  },
-  {
-    "objectID": "posts/r_penguins_cs/index.html#graphs",
-    "href": "posts/r_penguins_cs/index.html#graphs",
-    "title": "Identify a Penguin by Its Bill Length (R)",
-    "section": "Graphs",
-    "text": "Graphs\n\nIs There a Difference in Bill Length Among Penguin Species?\n\nclean_penguins |&gt; \n    ggplot(aes(x = species, y = bill_length_mm, col = species)) +\n    geom_boxplot() +\n    labs(x = \"Species\", y = \"Bill Length (mm)\", col = \"Species\",\n    title = \"Bill Length by Penguin Species\")\n\n\n\n\n\n\n\nFigure 1: Distribution of bill length across penguin species.\n\n\n\n\n\n\nFrom the boxplot above, Adelie penguins generally have shorter bills than Chinstrap and Gentoo penguins. However, the bill lengths of Chinstrap and Gentoo penguins overlap considerably, making them more difficult to distinguish using bill length alone.\n\n\n\nIs There a Difference in Bill Length Among Sex?\n\nclean_penguins |&gt; \n    ggplot(aes(x = sex, y = bill_length_mm, col = sex)) +\n    geom_boxplot() +\n    facet_grid(~species) +\n    labs(x = \"sex\", y = \"Count\", col = \"Sex\",\n    title = \"Bill Length by Sex\")\n\n\n\n\n\n\n\nFigure 2: Distribution of bill length by sex across penguin species.\n\n\n\n\n\n\nAcross all three penguin species, males generally have longer bills than females. This suggests that sex may also be an important factor when using bill length to distinguish penguins.\n\n\n\nIs There a Relationship Between Bill Length and Body Mass?\n\nclean_penguins |&gt;  \n    ggplot(aes(x = body_mass_g, y = bill_length_mm, col = species)) +\n    geom_point() +\n    geom_smooth(method = \"lm\") +\n    labs(x = \"Body Mass (g)\", y = \"Bill Length (mm)\", col = \"Species\",\n    title = \"Bill Length vs Body Mass by Species\")\n\n\n\n\nFigure 3: Relationship between bill length and body mass across penguin species.\n\n\n\n\n\nFor all three species, the fitted lines suggest a positive association between body mass and bill length: penguins with greater body mass tend to have longer bills. An interesting observation is that Chinstrap penguins tend to have relatively long bills despite having lower body mass than Gentoo penguins. Gentoo penguins generally have greater body mass, suggesting that body mass may provide additional information for distinguishing Gentoo from Chinstrap penguins."
-  },
-  {
-    "objectID": "posts/r_penguins_cs/index.html#conclusion",
-    "href": "posts/r_penguins_cs/index.html#conclusion",
-    "title": "Identify a Penguin by Its Bill Length (R)",
-    "section": "Conclusion",
-    "text": "Conclusion\n\nThe analysis suggests that bill length is useful for distinguishing Adelie penguins from Chinstrap and Gentoo penguins, as Adelie penguins generally have shorter bills. However, bill length alone is less effective for distinguishing between Chinstrap and Gentoo penguins because their bill-length distributions overlap. Body mass provides additional information, as Gentoo penguins tend to have substantially greater body mass than Chinstrap penguins. Therefore, using multiple characteristics, such as bill length and body mass, may be more effective for distinguishing among the three penguin species."
-  },
-  {
-    "objectID": "posts/first-weeks/index.html",
-    "href": "posts/first-weeks/index.html",
-    "title": "My First Week in MDS-CL",
-    "section": "",
-    "text": "Studying at the IKB Learning Centre on UBC\n\n\nDuring our second day of orientation, I found out that there were three other Taiwanese students in our MDS-CL cohort. Since then, we have been going to classes, having lunch, and studying together on campus.\nThe first week’s class material wasn’t too difficult for me. I had some prior experience with Python, R, and statistics from my undergraduate studies, so I was able to keep up with the course material without too much stress.\nHowever, I was quite surprised by the amount of coursework in the program. I knew that we would have lab assignments due every week, but I wasn’t expecting some courses to also require pre-lecture videos and readings, along with worksheets to complete after each lecture. It definitely made me realize how fast-paced and intensive the program would be."
+    "objectID": "index.html#can-bill-length-tell-penguin-species-apart",
+    "href": "index.html#can-bill-length-tell-penguin-species-apart",
+    "title": "Hi, I’m Jason Hou.",
+    "section": "Can bill length tell penguin species apart?",
+    "text": "Can bill length tell penguin species apart?\nI compared three species in the Palmer Penguins dataset and found where bill length falls short. Body mass offers another clue."
   },
   {
     "objectID": "posts/python_penguins_cs/index.html",
@@ -119,38 +70,101 @@
     "text": "Conclusion\n\nThe analysis suggests that bill length is useful for distinguishing Adelie penguins from Chinstrap and Gentoo penguins, as Adelie penguins generally have shorter bills. However, bill length alone is less effective for distinguishing between Chinstrap and Gentoo penguins because their bill-length distributions overlap. Body mass provides additional information, as Gentoo penguins tend to have substantially greater body mass than Chinstrap penguins. Therefore, using multiple characteristics, such as bill length and body mass, may be more effective for distinguishing among the three penguin species."
   },
   {
-    "objectID": "about.html",
-    "href": "about.html",
-    "title": "About ME!!",
+    "objectID": "posts/first-weeks/index.html",
+    "href": "posts/first-weeks/index.html",
+    "title": "My First Week in MDS-CL",
     "section": "",
-    "text": "I spent the first 13 years of my life in Taiwan before moving to Vancouver after elementary school. I attended high school near UBC and later moved to Toronto to study Statistics at the University of Toronto Scarborough."
+    "text": "Studying at the IKB Learning Centre at UBC\n\n\nDuring our second day of orientation, I found out that there were three other Taiwanese students in our MDS-CL cohort. Since then, we have been going to classes, having lunch, and studying together on campus.\nThe first week’s class material wasn’t too difficult for me. I had some prior experience with Python, R, and statistics from my undergraduate studies, so I was able to keep up with the course material without too much stress.\nHowever, I was quite surprised by the amount of coursework in the program. I knew that we would have lab assignments due every week, but I wasn’t expecting some courses to also require pre-lecture videos and readings, along with worksheets to complete after each lecture. It definitely made me realize how fast-paced and intensive the program would be."
   },
   {
-    "objectID": "about.html#my-background",
-    "href": "about.html#my-background",
-    "title": "About ME!!",
+    "objectID": "posts/r_penguins_cs/index.html",
+    "href": "posts/r_penguins_cs/index.html",
+    "title": "Identify a Penguin by Its Bill Length (R)",
     "section": "",
-    "text": "I spent the first 13 years of my life in Taiwan before moving to Vancouver after elementary school. I attended high school near UBC and later moved to Toronto to study Statistics at the University of Toronto Scarborough."
+    "text": "Research Question: Can we distinguish penguin species based on bill length?\nThis analysis explores the Palmer Penguins dataset to examine how bill length varies across penguin species and whether other characteristics, such as sex and body mass, are related to bill length.\nData: Palmer Penguins, Palmer Station Antarctica LTER."
+  },
+  {
+    "objectID": "posts/r_penguins_cs/index.html#introduction",
+    "href": "posts/r_penguins_cs/index.html#introduction",
+    "title": "Identify a Penguin by Its Bill Length (R)",
+    "section": "",
+    "text": "Research Question: Can we distinguish penguin species based on bill length?\nThis analysis explores the Palmer Penguins dataset to examine how bill length varies across penguin species and whether other characteristics, such as sex and body mass, are related to bill length.\nData: Palmer Penguins, Palmer Station Antarctica LTER."
+  },
+  {
+    "objectID": "posts/r_penguins_cs/index.html#load-libraries",
+    "href": "posts/r_penguins_cs/index.html#load-libraries",
+    "title": "Identify a Penguin by Its Bill Length (R)",
+    "section": "Load Libraries",
+    "text": "Load Libraries\n\nlibrary(tidyverse)\nlibrary(palmerpenguins)\nlibrary(knitr)"
+  },
+  {
+    "objectID": "posts/r_penguins_cs/index.html#the-penguins-dataset",
+    "href": "posts/r_penguins_cs/index.html#the-penguins-dataset",
+    "title": "Identify a Penguin by Its Bill Length (R)",
+    "section": "The Penguins Dataset",
+    "text": "The Penguins Dataset\n\npenguins |&gt; head() |&gt; kable()\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nspecies\nisland\nbill_length_mm\nbill_depth_mm\nflipper_length_mm\nbody_mass_g\nsex\nyear\n\n\n\n\nAdelie\nTorgersen\n39.1\n18.7\n181\n3750\nmale\n2007\n\n\nAdelie\nTorgersen\n39.5\n17.4\n186\n3800\nfemale\n2007\n\n\nAdelie\nTorgersen\n40.3\n18.0\n195\n3250\nfemale\n2007\n\n\nAdelie\nTorgersen\nNA\nNA\nNA\nNA\nNA\n2007\n\n\nAdelie\nTorgersen\n36.7\n19.3\n193\n3450\nfemale\n2007\n\n\nAdelie\nTorgersen\n39.3\n20.6\n190\n3650\nmale\n2007"
+  },
+  {
+    "objectID": "posts/r_penguins_cs/index.html#data-cleaning-remove-nas",
+    "href": "posts/r_penguins_cs/index.html#data-cleaning-remove-nas",
+    "title": "Identify a Penguin by Its Bill Length (R)",
+    "section": "Data Cleaning (Remove NAs)",
+    "text": "Data Cleaning (Remove NAs)\n\nclean_penguins &lt;- penguins |&gt; drop_na()\nclean_penguins |&gt; head() |&gt; kable()\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nspecies\nisland\nbill_length_mm\nbill_depth_mm\nflipper_length_mm\nbody_mass_g\nsex\nyear\n\n\n\n\nAdelie\nTorgersen\n39.1\n18.7\n181\n3750\nmale\n2007\n\n\nAdelie\nTorgersen\n39.5\n17.4\n186\n3800\nfemale\n2007\n\n\nAdelie\nTorgersen\n40.3\n18.0\n195\n3250\nfemale\n2007\n\n\nAdelie\nTorgersen\n36.7\n19.3\n193\n3450\nfemale\n2007\n\n\nAdelie\nTorgersen\n39.3\n20.6\n190\n3650\nmale\n2007\n\n\nAdelie\nTorgersen\n38.9\n17.8\n181\n3625\nfemale\n2007\n\n\n\n\npenguins |&gt; nrow() \n\n[1] 344\n\nclean_penguins |&gt; nrow()\n\n[1] 333\n\ncat(\"Original number of rows:\", nrow(penguins), \"\\n\")\n\nOriginal number of rows: 344 \n\ncat(\"Number of rows after removing NAs:\", nrow(clean_penguins), \"\\n\")\n\nNumber of rows after removing NAs: 333"
+  },
+  {
+    "objectID": "posts/r_penguins_cs/index.html#graphs",
+    "href": "posts/r_penguins_cs/index.html#graphs",
+    "title": "Identify a Penguin by Its Bill Length (R)",
+    "section": "Graphs",
+    "text": "Graphs\n\nIs There a Difference in Bill Length Among Penguin Species?\n\nclean_penguins |&gt; \n    ggplot(aes(x = species, y = bill_length_mm, col = species)) +\n    geom_boxplot() +\n    labs(x = \"Species\", y = \"Bill Length (mm)\", col = \"Species\",\n    title = \"Bill Length by Penguin Species\")\n\n\n\n\n\n\n\nFigure 1: Distribution of bill length across penguin species.\n\n\n\n\n\n\nFrom the boxplot above, Adelie penguins generally have shorter bills than Chinstrap and Gentoo penguins. However, the bill lengths of Chinstrap and Gentoo penguins overlap considerably, making them more difficult to distinguish using bill length alone.\n\n\n\nIs There a Difference in Bill Length Among Sex?\n\nclean_penguins |&gt; \n    ggplot(aes(x = sex, y = bill_length_mm, col = sex)) +\n    geom_boxplot() +\n    facet_grid(~species) +\n    labs(x = \"sex\", y = \"Count\", col = \"Sex\",\n    title = \"Bill Length by Sex\")\n\n\n\n\n\n\n\nFigure 2: Distribution of bill length by sex across penguin species.\n\n\n\n\n\n\nAcross all three penguin species, males generally have longer bills than females. This suggests that sex may also be an important factor when using bill length to distinguish penguins.\n\n\n\nIs There a Relationship Between Bill Length and Body Mass?\n\nclean_penguins |&gt;  \n    ggplot(aes(x = body_mass_g, y = bill_length_mm, col = species)) +\n    geom_point() +\n    geom_smooth(method = \"lm\") +\n    labs(x = \"Body Mass (g)\", y = \"Bill Length (mm)\", col = \"Species\",\n    title = \"Bill Length vs Body Mass by Species\")\n\n\n\n\nFigure 3: Relationship between bill length and body mass across penguin species.\n\n\n\n\n\nFor all three species, the fitted lines suggest a positive association between body mass and bill length: penguins with greater body mass tend to have longer bills. An interesting observation is that Chinstrap penguins tend to have relatively long bills despite having lower body mass than Gentoo penguins. Gentoo penguins generally have greater body mass, suggesting that body mass may provide additional information for distinguishing Gentoo from Chinstrap penguins."
+  },
+  {
+    "objectID": "posts/r_penguins_cs/index.html#conclusion",
+    "href": "posts/r_penguins_cs/index.html#conclusion",
+    "title": "Identify a Penguin by Its Bill Length (R)",
+    "section": "Conclusion",
+    "text": "Conclusion\n\nThe analysis suggests that bill length is useful for distinguishing Adelie penguins from Chinstrap and Gentoo penguins, as Adelie penguins generally have shorter bills. However, bill length alone is less effective for distinguishing between Chinstrap and Gentoo penguins because their bill-length distributions overlap. Body mass provides additional information, as Gentoo penguins tend to have substantially greater body mass than Chinstrap penguins. Therefore, using multiple characteristics, such as bill length and body mass, may be more effective for distinguishing among the three penguin species."
+  },
+  {
+    "objectID": "projects.html",
+    "href": "projects.html",
+    "title": "Projects",
+    "section": "",
+    "text": "Exploratory data analysis · Python & R"
+  },
+  {
+    "objectID": "projects.html#can-bill-length-tell-penguin-species-apart",
+    "href": "projects.html#can-bill-length-tell-penguin-species-apart",
+    "title": "Projects",
+    "section": "Can bill length tell penguin species apart?",
+    "text": "Can bill length tell penguin species apart?\nI used the Palmer Penguins dataset to compare Adélie, Chinstrap and Gentoo penguins. I repeated the analysis in Python and R, removing incomplete records and plotting how bill length varies by species, sex and body mass.\nAdélie penguins generally had shorter bills. Chinstrap and Gentoo bill lengths overlapped, so I looked at body mass. Gentoo penguins tended to be heavier even when their bill lengths were similar to those of Chinstrap penguins.\nPython analysis R analysis\n\n\n\nBill length and body mass by species.\n\n\nView source code on GitHub"
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About Me",
+    "section": "",
+    "text": "I grew up in Taiwan and moved to Vancouver when I was 13. After high school, I headed east to study statistics at the University of Toronto Scarborough. I’m now back in Vancouver pursuing a Master of Data Science in Computational Linguistics at the University of British Columbia."
   },
   {
     "objectID": "about.html#work-experience",
     "href": "about.html#work-experience",
-    "title": "About ME!!",
-    "section": "Work Experience",
-    "text": "Work Experience\nI completed two internships during my undergraduate studies, working at the Ontario Ministry of Education and Celestica.\nAt the Ministry of Education, I worked as an IT QA Assistant, where I helped clean data and create weekly dashboards using Excel.\nAt Celestica, I worked as a Data Analyst, using SQL, Python, Power BI, and Excel to analyze data and create monthly dashboards. I also had opportunities to present my findings to stakeholders, which helped me learn how to communicate data-driven insights to different audiences."
+    "title": "About Me",
+    "section": "Work experience",
+    "text": "Work experience\n\nCelestica\nAs a Data Analyst intern, I used SQL, Python, Power BI and Excel to analyze data and build monthly dashboards. Presenting my findings to stakeholders taught me to explain what the numbers meant for their work.\n\n\nOntario Ministry of Education\nAs an IT QA Assistant intern, I cleaned data and created weekly dashboards in Excel."
   },
   {
-    "objectID": "about.html#why-data-science",
-    "href": "about.html#why-data-science",
-    "title": "About ME!!",
-    "section": "Why Data Science?",
-    "text": "Why Data Science?\nDuring my undergraduate studies at the University of Toronto, I studied statistical machine learning and data science and discovered that I really enjoyed finding insights and making predictions from data.\nI also became interested in applying Natural Language Processing (NLP) to real-world problems. During my internship at Celestica, for example, I worked with a free-text column containing comments. Because the data was unstructured, extracting useful information from it for feature engineering was challenging. This experience made me interested in how NLP could be used to transform unstructured text into meaningful features and insights.\nThis interest ultimately led me to pursue the Master of Data Science in Computational Linguistics (MDS-CL) at UBC, where I hope to strengthen my data science and NLP skills as I work toward becoming a Data Scientist."
+    "objectID": "about.html#why-computational-linguistics",
+    "href": "about.html#why-computational-linguistics",
+    "title": "About Me",
+    "section": "Why computational linguistics?",
+    "text": "Why computational linguistics?\nAt Celestica, I worked with a column of free-text comments. I wanted to use those comments in a model, but it was hard to turn the different ways people expressed the same idea into consistent features. That problem sparked my interest in natural language processing and led me to UBC."
   },
   {
-    "objectID": "about.html#outside-of-data-science",
-    "href": "about.html#outside-of-data-science",
-    "title": "About ME!!",
-    "section": "Outside of Data Science",
-    "text": "Outside of Data Science\nOutside of data science, I enjoy watching the Toronto Blue Jays and Formula 1. I also enjoy playing golf in my free time."
+    "objectID": "about.html#outside-of-work",
+    "href": "about.html#outside-of-work",
+    "title": "About Me",
+    "section": "Outside of work",
+    "text": "Outside of work\nI follow the Toronto Blue Jays and Formula 1, and I enjoy playing golf."
   }
 ]

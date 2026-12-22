@@ -1,17 +1,30 @@
 ---
-title: "Jason Hou"
-about:
-  template: jolla
-  image: images/profile1.jpg
+pagetitle: Jason Hou
+title-block-banner: false
+toc: false
+page-layout: full
 ---
 
+:::: {.intro}
+::: {}
+[Data science & computational linguistics]{.eyebrow}
 
+# Hi, I’m Jason Hou.
 
+I’m studying computational linguistics in UBC’s Master of Data Science program. I’m especially interested in how machine learning can help us make sense of free-text comments.
 
-Hi! My name is Jason, and I’m originally from Taiwan. I completed high school in Vancouver before moving to Toronto, where I studied Statistics at the University of Toronto Scarborough.
+I studied statistics at the University of Toronto Scarborough and built dashboards at Celestica and the Ontario Ministry of Education.
 
-I am currently pursuing the Master of Data Science in Computational Linguistics (MDS-CL) at the University of British Columbia. Through the program, I hope to strengthen my skills in data science, statistics, programming, and machine learning as I work toward my goal of becoming a Data Scientist.
+[View my work](projects.qmd){.btn .btn-primary} [More about me](about.qmd){.secondary}
+:::
 
-Outside of academics, I enjoy watching Toronto Blue Jays baseball and playing golf in my free time.
+![](images/portrait.jpg){.portrait fig-alt="Portrait of Jason Hou"}
+::::
 
+::: {.feature}
+[Featured project · Python & R]{.eyebrow}
 
+## [Can bill length tell penguin species apart?](projects.qmd)
+
+I compared three species in the Palmer Penguins dataset and found where bill length falls short. Body mass offers another clue.
+:::

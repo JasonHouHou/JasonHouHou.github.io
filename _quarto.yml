@@ -9,14 +9,24 @@ website:
       - href: index.qmd
         text: Home
       - href: about.qmd
-        text: About MEE!
+        text: About Me
+      - href: projects.qmd
       - href: blog.qmd
         text: Blog
 
+    right:
+      - icon: linkedin
+        text: LinkedIn
+        href: https://www.linkedin.com/in/kuei-sheng-jason-hou/
+      - icon: github
+        text: GitHub
+        href: https://github.com/JasonHouHou
+  page-footer: "Jason Hou"
 format:
   html:
     theme:
       - cosmo
       - brand
+    mainfont: system-ui
     css: styles.css
     toc: true
