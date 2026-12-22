@@ -2,6 +2,7 @@
   {
     "listing": "/blog.html",
     "items": [
+      "/posts/block-1/index.html",
       "/posts/first-weeks/index.html"
     ]
   }

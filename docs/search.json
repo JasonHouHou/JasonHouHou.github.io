@@ -4,7 +4,7 @@
     "href": "blog.html",
     "title": "Blog",
     "section": "",
-    "text": "Notes on campus life and studying computational linguistics at UBC.\n\n\n\n\n\n\n\n  \n\n    \n\n    \n      Sep 10, 2026 · 1 min read\n      My First Week in MDS-CL at UBC\n      How I found three study buddies from Taiwan and what surprised me about the workload between lectures.\n      Read post →\n    \n  \n\n\nNo matching items"
+    "text": "Notes on campus life and studying computational linguistics at UBC.\n\n\n\n\n\n\n\n  \n\n    \n\n    \n      Dec 21, 2026 · 4 min read\n      MDS-CL Block 1: What happened to 11 penguins?\n      Four weeks, four courses and one dataset. I used Python and R to answer the same question, then took a closer look at the rows I left out.\n      Read post →\n    \n  \n\n\n\n  \n\n    \n\n    \n      Sep 10, 2026 · 1 min read\n      My First Week in MDS-CL at UBC\n      How I found three study buddies from Taiwan and what surprised me about the workload between lectures.\n      Read post →\n    \n  \n\n\nNo matching items"
   },
   {
     "objectID": "index.html",
@@ -70,20 +70,6 @@
     "text": "Conclusion\n\nThe analysis suggests that bill length is useful for distinguishing Adelie penguins from Chinstrap and Gentoo penguins, as Adelie penguins generally have shorter bills. However, bill length alone is less effective for distinguishing between Chinstrap and Gentoo penguins because their bill-length distributions overlap. Body mass provides additional information, as Gentoo penguins tend to have substantially greater body mass than Chinstrap penguins. Therefore, using multiple characteristics, such as bill length and body mass, may be more effective for distinguishing among the three penguin species."
   },
   {
-    "objectID": "posts/first-weeks/index.html",
-    "href": "posts/first-weeks/index.html",
-    "title": "My First Week in MDS-CL at UBC",
-    "section": "",
-    "text": "On the second day of orientation, I found out that three other students in my cohort were also from Taiwan. A few days later, the four of us already had a routine. We’d go to class together, grab lunch, then find a spot on campus to study.\nOne week into UBC’s Master of Data Science in Computational Linguistics (MDS-CL), I’m glad I found study buddies so early."
-  },
-  {
-    "objectID": "posts/first-weeks/index.html#the-part-i-hadnt-planned-for",
-    "href": "posts/first-weeks/index.html#the-part-i-hadnt-planned-for",
-    "title": "My First Week in MDS-CL at UBC",
-    "section": "The part I hadn’t planned for",
-    "text": "The part I hadn’t planned for\nDuring my undergrad at the University of Toronto Scarborough, I studied statistics and worked with both Python and R, so a lot of the first week’s material felt familiar. What caught me off guard was how much work fit around each lecture.\nGoing in, I knew I’d have labs due every week. What I hadn’t factored in was that some courses also had videos to watch and readings to finish before class, followed by a worksheet after each lecture.\nA week ago, if you’d asked me what my schedule looked like, I would’ve told you about my classes and lab deadlines. Now I’d probably start with everything that happens in between, including lunch with my three new study buddies."
-  },
-  {
     "objectID": "posts/r_penguins_cs/index.html",
     "href": "posts/r_penguins_cs/index.html",
     "title": "Identify a Penguin by Its Bill Length (R)",
@@ -131,6 +117,48 @@
     "title": "Identify a Penguin by Its Bill Length (R)",
     "section": "Conclusion",
     "text": "Conclusion\n\nThe analysis suggests that bill length is useful for distinguishing Adelie penguins from Chinstrap and Gentoo penguins, as Adelie penguins generally have shorter bills. However, bill length alone is less effective for distinguishing between Chinstrap and Gentoo penguins because their bill-length distributions overlap. Body mass provides additional information, as Gentoo penguins tend to have substantially greater body mass than Chinstrap penguins. Therefore, using multiple characteristics, such as bill length and body mass, may be more effective for distinguishing among the three penguin species."
+  },
+  {
+    "objectID": "posts/first-weeks/index.html",
+    "href": "posts/first-weeks/index.html",
+    "title": "My First Week in MDS-CL at UBC",
+    "section": "",
+    "text": "On the second day of orientation, I found out that three other students in my cohort were also from Taiwan. A few days later, the four of us already had a routine. We’d go to class together, grab lunch, then find a spot on campus to study.\nOne week into UBC’s Master of Data Science in Computational Linguistics (MDS-CL), I’m glad I found study buddies so early."
+  },
+  {
+    "objectID": "posts/first-weeks/index.html#the-part-i-hadnt-planned-for",
+    "href": "posts/first-weeks/index.html#the-part-i-hadnt-planned-for",
+    "title": "My First Week in MDS-CL at UBC",
+    "section": "The part I hadn’t planned for",
+    "text": "The part I hadn’t planned for\nDuring my undergrad at the University of Toronto Scarborough, I studied statistics and worked with both Python and R, so a lot of the first week’s material felt familiar. What caught me off guard was how much work fit around each lecture.\nGoing in, I knew I’d have labs due every week. What I hadn’t factored in was that some courses also had videos to watch and readings to finish before class, followed by a worksheet after each lecture.\nA week ago, if you’d asked me what my schedule looked like, I would’ve told you about my classes and lab deadlines. Now I’d probably start with everything that happens in between, including lunch with my three new study buddies."
+  },
+  {
+    "objectID": "posts/block-1/index.html",
+    "href": "posts/block-1/index.html",
+    "title": "MDS-CL Block 1: What happened to 11 penguins?",
+    "section": "",
+    "text": "I started with 344 penguins. One line of Python later, I had 333. I tried the same thing in R and got exactly the same number. Great, the code agreed. But did I actually need to leave out all 11?\nIn my first week at UBC, I wrote about how familiar the material felt and how quickly the work piled up. Looking back at the first four weeks of MDS-CL, one thing I liked about taking four courses at once was getting to see the same problem from different angles.\nHere’s how the four Block 1 courses fit together for me, using an analysis I did with the Palmer Penguins dataset."
+  },
+  {
+    "objectID": "posts/block-1/index.html#two-languages-one-question",
+    "href": "posts/block-1/index.html#two-languages-one-question",
+    "title": "MDS-CL Block 1: What happened to 11 penguins?",
+    "section": "Two languages, one question",
+    "text": "Two languages, one question\nCould I tell which species a penguin belonged to just by measuring its bill?\nIn DSCI 511 (Programming for Data Science), we worked with Python data structures, loops and functions. We also looked at when to write our own code and when to reach for a library. For this analysis, I used pandas to work with the data and seaborn and Matplotlib to plot it.\nIn DSCI 523 (Programming for Data Manipulation), we used R to filter, group and reshape data. I used palmerpenguins to load the data and tidyr and ggplot2 from the tidyverse to clean and plot it.\nHere’s the step that took me from 344 rows to 333 in both languages.\nPython\nclean_penguins = penguins.dropna()\nR\nclean_penguins &lt;- penguins |&gt; drop_na()\nBoth lines remove a row if any value is missing. That means a penguin with a perfectly good bill measurement could get dropped just because its sex wasn’t recorded.\nFor my first question, I only needed species and bill length. So I went back to the Python dataset to check what would happen with a narrower filter.\nbills = penguins.dropna(subset=[\"species\", \"bill_length_mm\"])\nThat leaves 342 penguins. Only two were missing the information I needed. I could have kept nine more penguins in the bill length comparison. The chart below and the plots in my original write-ups still use the 333 complete records."
+  },
+  {
+    "objectID": "posts/block-1/index.html#what-can-a-bill-tell-us",
+    "href": "posts/block-1/index.html#what-can-a-bill-tell-us",
+    "title": "MDS-CL Block 1: What happened to 11 penguins?",
+    "section": "What can a bill tell us?",
+    "text": "What can a bill tell us?\nIn DSCI 551 (Descriptive Statistics and Probability for Data Science), we studied distributions and conditional probability. The easiest way for me to explain why that matters is to flip the question around.\n\nIf I know a penguin is an Adélie, how likely is it to have a short bill?\nIf I know a penguin has a short bill, how likely is it to be an Adélie?\n\nIn the first question, I’m only looking at Adélies. In the second, I’m looking at all the penguins with short bills. The answer now also depends on how common each species is in the sample.\nAdélies generally had shorter bills in my plots. Chinstraps and Gentoos were harder to tell apart, so I added body mass to the picture.\n\n\n\nGentoo penguins tended to weigh more than Chinstraps, even where their bill lengths overlapped.\n\n\nYou can compare the plots and code in my Python analysis and R analysis."
+  },
+  {
+    "objectID": "posts/block-1/index.html#how-i-put-it-all-together",
+    "href": "posts/block-1/index.html#how-i-put-it-all-together",
+    "title": "MDS-CL Block 1: What happened to 11 penguins?",
+    "section": "How I put it all together",
+    "text": "How I put it all together\nDSCI 521 (Computing Platforms for Data Science) covered the Unix shell, version control and writing documents that combine code with explanations. This website is probably the easiest way to show how I’ve been using those skills.\nI use Git to track changes and Quarto to keep the code, charts and write-up together. From the terminal, I can run quarto preview to see how a post looks before sharing it. The project also has a uv.lock file for Python and an renv.lock file for R so I can recreate the environments behind the analyses.\nComing into Block 1, I’d already used Python and R during my statistics degree. I expected to spend a lot of time comparing the syntax. What stuck with me was how easy it was to make the same decision twice without questioning it. Next time I see the row count drop, I’m going to ask which observations I lost and whether I needed to lose them."
   },
   {
     "objectID": "projects.html",
