@@ -1,0 +1,17 @@
+```{=html}
+<% for (const item of items) { %>
+<article class="post-preview">
+  <a href="<%= item.path %>">
+<% if (item.image) { %>
+    <img src="<%= item.image %>" alt="" loading="<%= item === items[0] ? "eager" : "lazy" %>">
+<% } %>
+    <div class="post-copy">
+      <span class="eyebrow"><%= item.date %> · <%= item['reading-time'] %> read</span>
+      <h2><%= item.title %></h2>
+      <p><%= item.description %></p>
+      <span class="post-link">Read post <span aria-hidden="true">→</span></span>
+    </div>
+  </a>
+</article>
+<% } %>
+```
