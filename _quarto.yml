@@ -1,6 +1,8 @@
 project:
   type: website
   output-dir: docs
+  resources:
+    - files/Jason_Hou_Resume.pdf
 
 website:
   title: "Jason Hou"
@@ -15,6 +17,9 @@ website:
         text: Blog
 
     right:
+      - icon: file-earmark-pdf
+        text: Résumé
+        href: files/Jason_Hou_Resume.pdf
       - icon: envelope
         text: Email
         href: "mailto:kueishenghou@gmail.com"
