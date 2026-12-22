@@ -15,6 +15,9 @@ website:
         text: Blog
 
     right:
+      - icon: envelope
+        text: Email
+        href: "mailto:kueishenghou@gmail.com"
       - icon: linkedin
         text: LinkedIn
         href: https://www.linkedin.com/in/kuei-sheng-jason-hou/
