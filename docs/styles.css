@@ -70,3 +70,13 @@ h1, h2, h3, .navbar-brand {
   .portrait { width: 8rem; height: 8rem; object-fit: cover; border-radius: 50%; }
 }
 .navbar .navbar-toggler-icon { filter: brightness(0) invert(1); }
+
+.role {
+  margin-block: 1rem;
+  padding: 1.4rem;
+}
+.role h3 { margin-top: 0; }
+.education {
+  border-left: 2px solid var(--teal);
+  padding-left: 1.2rem;
+}

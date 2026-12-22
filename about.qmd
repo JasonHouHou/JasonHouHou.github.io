@@ -2,21 +2,53 @@
 title: About Me
 ---
 
-I grew up in Taiwan and moved to Vancouver when I was 13. After high school, I headed east to study statistics at the University of Toronto Scarborough. I’m now back in Vancouver pursuing a Master of Data Science in Computational Linguistics at the University of British Columbia.
-
-## Work experience
-
-### Celestica
-
-As a **Data Analyst intern**, I used SQL, Python, Power BI and Excel to analyze data and build monthly dashboards. Presenting my findings to stakeholders taught me to explain what the numbers meant for their work.
-
-### Ontario Ministry of Education
-
-As an **IT QA Assistant intern**, I cleaned data and created weekly dashboards in Excel.
+I grew up in Taiwan and moved to Vancouver when I was 13. After high school, I headed east to study statistics at the University of Toronto Scarborough. I’m back in Vancouver now, studying how computers process language.
 
 ## Why computational linguistics?
 
-At Celestica, I worked with a column of free-text comments. I wanted to use those comments in a model, but it was hard to turn the different ways people expressed the same idea into consistent features. That problem sparked my interest in natural language processing and led me to UBC.
+At Celestica, I could use SQL to count records and Power BI to track trends. But one column held free-text comments, and I kept coming back to a question. How could I teach a model to recognize when two people described the same thing in different words?
+
+That question got me interested in natural language processing. It also led me to UBC’s Master of Data Science program in computational linguistics.
+
+## Experience
+
+::: {.feature .role}
+### Steer AI
+
+**Product System Engineer** · Dec 2025 – Mar 2026
+
+I built Gmail and Outlook integrations. One problem I worked on was what happens when someone needs to sign in again halfway through sending an email. I used OAuth to handle reauthorization and built a recovery workflow that preserved the draft and resumed delivery.
+:::
+
+::: {.feature .role}
+### Celestica
+
+**Data Analyst Intern** · May 2023 – Aug 2024
+
+I managed more than 60,000 records using SQL on Azure and built Power BI dashboards for over 30 managers around the world. Automating recurring reports with Python and Excel VBA cut manual processing time by **70%**.
+:::
+
+::: {.feature .role}
+### Ontario Ministry of Education
+
+**IT QA Assistant Intern** · Sep 2021 – Apr 2022
+
+I built a SharePoint vacation calendar and automated approvals with Power Automate for a department of more than 30 people. I also created Excel reports that helped stakeholders track project progress.
+:::
+
+## Education
+
+::: {.education}
+[Sep 2026 – Jun 2027 (expected)]{.eyebrow}\
+**University of British Columbia**\
+Master of Data Science in Computational Linguistics
+
+[Sep 2018 – Jun 2025]{.eyebrow}\
+**University of Toronto Scarborough**\
+Honours Bachelor of Science in Statistical Machine Learning and Data Science
+:::
+
+At U of T, I competed in the UTSC Datathon and trained image classifiers to tell cats from dogs. [Explore both projects](projects.qmd).
 
 ## Outside of work
 
