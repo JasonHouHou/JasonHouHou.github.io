@@ -28,7 +28,7 @@ website:
         target: _blank
         rel: noopener
       - icon: file-earmark-pdf
-        text: Résumé
+        text: Resume
         href: files/Jason_Hou_Resume.pdf
         target: _blank
         rel: noopener
