@@ -144,7 +144,7 @@
     "href": "projects.html#classifying-cats-and-dogs",
     "title": "Projects",
     "section": "Classifying cats and dogs",
-    "text": "Classifying cats and dogs\nComputer vision · Python · TensorFlow\nI trained models to distinguish cats from dogs using 8,000 images. I compared custom convolutional networks with ResNet and VGG16, using training and validation curves to check for overfitting and confusion matrices to see which animals the models misclassified.\nMy best result came from transfer learning with VGG16, which reached 99.5% accuracy."
+    "text": "Classifying cats and dogs\nComputer vision · Python · TensorFlow\nI compared custom convolutional networks with ResNet and VGG16 to distinguish cats from dogs. I used training and validation curves to check for overfitting and confusion matrices to see which animals the models misclassified.\nFor the final VGG16 model, I used transfer learning with 20,000 training images and 5,000 validation images. My notebook reports 99.5% accuracy for this model.\nView project on GitHub"
   },
   {
     "objectID": "projects.html#can-bill-length-tell-penguin-species-apart",

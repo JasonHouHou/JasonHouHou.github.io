@@ -15,9 +15,11 @@ I compared logistic regression, random forests, XGBoost, support vector machines
 
 [Computer vision · Python · TensorFlow]{.eyebrow}
 
-I trained models to distinguish cats from dogs using 8,000 images. I compared custom convolutional networks with ResNet and VGG16, using training and validation curves to check for overfitting and confusion matrices to see which animals the models misclassified.
+I compared custom convolutional networks with ResNet and VGG16 to distinguish cats from dogs. I used training and validation curves to check for overfitting and confusion matrices to see which animals the models misclassified.
 
-My best result came from transfer learning with VGG16, which reached **99.5% accuracy**.
+For the final VGG16 model, I used transfer learning with 20,000 training images and 5,000 validation images. My notebook reports **99.5% accuracy** for this model.
+
+[View project on GitHub](https://github.com/JasonHouHou/Cats-and-Dogs-Classification){.btn .btn-primary target="_blank" rel="noopener"}
 
 ## Can bill length tell penguin species apart?
 
