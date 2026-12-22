@@ -1,13 +1,22 @@
 ---
-title: My First Week in MDS-CL
+title: My First Week in MDS-CL at UBC
 author: "Jason Hou"
 date: 2026-09-10
+description: "How I found three study buddies from Taiwan and what surprised me about the workload between lectures."
+image: mds_study_photo.jpg
+toc: false
 ---
 
-![Studying at the IKB Learning Centre at UBC](mds_study_photo.jpg)
+On the second day of orientation, I found out that three other students in my cohort were also from Taiwan. A few days later, the four of us already had a routine. We’d go to class together, grab lunch, then find a spot on campus to study.
 
-During our second day of orientation, I found out that there were three other Taiwanese students in our MDS-CL cohort. Since then, we have been going to classes, having lunch, and studying together on campus.
+![A study session at UBC’s Irving K. Barber Learning Centre.](mds_study_photo.jpg)
 
-The first week’s class material wasn’t too difficult for me. I had some prior experience with Python, R, and statistics from my undergraduate studies, so I was able to keep up with the course material without too much stress.
+One week into UBC’s Master of Data Science in Computational Linguistics (MDS-CL), I’m glad I found study buddies so early.
 
-However, I was quite surprised by the amount of coursework in the program. I knew that we would have lab assignments due every week, but I wasn’t expecting some courses to also require pre-lecture videos and readings, along with worksheets to complete after each lecture. It definitely made me realize how fast-paced and intensive the program would be.
+## The part I hadn’t planned for
+
+During my undergrad at the University of Toronto Scarborough, I studied statistics and worked with both Python and R, so a lot of the first week’s material felt familiar. What caught me off guard was how much work fit around each lecture.
+
+Going in, I knew I’d have labs due every week. What I hadn’t factored in was that some courses also had videos to watch and readings to finish before class, followed by a worksheet after each lecture.
+
+A week ago, if you’d asked me what my schedule looked like, I would’ve told you about my classes and lab deadlines. Now I’d probably start with everything that happens in between, including lunch with my three new study buddies.
