@@ -9,7 +9,7 @@ page-layout: full
 ::: {}
 [Data science & computational linguistics]{.eyebrow}
 
-# Hi, I’m Jason Hou.
+# Hi, I’m Jason.
 
 I’m studying computational linguistics in UBC’s Master of Data Science program. I’m especially interested in how machine learning can help us make sense of free-text comments.
 

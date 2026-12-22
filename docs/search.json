@@ -9,14 +9,14 @@
   {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "Hi, I’m Jason Hou.",
+    "title": "Hi, I’m Jason.",
     "section": "",
     "text": "Data science & computational linguistics\n\n\nI’m studying computational linguistics in UBC’s Master of Data Science program. I’m especially interested in how machine learning can help us make sense of free-text comments.\nI studied statistics at the University of Toronto Scarborough and built dashboards at Celestica and the Ontario Ministry of Education.\nView my work More about me"
   },
   {
     "objectID": "index.html#can-bill-length-tell-penguin-species-apart",
     "href": "index.html#can-bill-length-tell-penguin-species-apart",
-    "title": "Hi, I’m Jason Hou.",
+    "title": "Hi, I’m Jason.",
     "section": "Can bill length tell penguin species apart?",
     "text": "Can bill length tell penguin species apart?\nI compared three species in the Palmer Penguins dataset and found where bill length falls short. Body mass offers another clue."
   },
