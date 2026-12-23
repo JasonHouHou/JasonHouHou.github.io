@@ -7,10 +7,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Jason Hou">
-<meta name="dcterms.date" content="2026-12-21">
-<meta name="description" content="Four weeks, four courses and one dataset. I used Python and R to answer the same question, then took a closer look at the rows I left out.">
+<meta name="dcterms.date" content="2026-12-22">
+<meta name="description" content="From cleaning penguin data in Python and R to breaking sentences into tokens, here’s what we learned in our first 12 weeks at UBC.">
 
-<title>MDS-CL Block 1: What happened to 11 penguins? – Jason Hou</title>
+<title>My first three blocks in UBC’s MDS-CL program – Jason Hou</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -26,43 +26,8 @@ div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
   width: 0.8em;
-  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
-}
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -116,7 +81,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link rel="stylesheet" href="../../styles.css">
 </head>
 
-<body class="nav-fixed fullcontent quarto-light">
+<body class="nav-fixed quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -134,43 +99,43 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html">
+    <a class="nav-link" href="../../index.html"> 
 <span class="menu-text">Home</span></a>
-  </li>
+  </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../about.html">
+    <a class="nav-link" href="../../about.html"> 
 <span class="menu-text">About Me</span></a>
-  </li>
+  </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../projects.html">
+    <a class="nav-link" href="../../projects.html"> 
 <span class="menu-text">Projects</span></a>
-  </li>
+  </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../blog.html">
+    <a class="nav-link" href="../../blog.html"> 
 <span class="menu-text">Blog</span></a>
-  </li>
+  </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
     <a class="nav-link" href="https://www.linkedin.com/in/kuei-sheng-jason-hou/" rel="noopener" target="_blank"> <i class="bi bi-linkedin" role="img">
-</i>
+</i> 
 <span class="menu-text">LinkedIn</span></a>
-  </li>
+  </li>  
   <li class="nav-item">
     <a class="nav-link" href="https://github.com/JasonHouHou" rel="noopener" target="_blank"> <i class="bi bi-github" role="img">
-</i>
+</i> 
 <span class="menu-text">GitHub</span></a>
-  </li>
+  </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../files/Jason_Hou_Resume.pdf" rel="noopener" target="_blank"> <i class="bi bi-file-earmark-pdf" role="img">
-</i>
+</i> 
 <span class="menu-text">Resume</span></a>
-  </li>
+  </li>  
   <li class="nav-item">
     <a class="nav-link" href="mailto:kueishenghou@gmail.com" rel="noopener" target="_blank"> <i class="bi bi-envelope" role="img">
-</i>
+</i> 
 <span class="menu-text">Email</span></a>
-  </li>
+  </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -182,18 +147,29 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#block-1-getting-the-data-ready" id="toc-block-1-getting-the-data-ready" class="nav-link active" data-scroll-target="#block-1-getting-the-data-ready">Block 1 — Getting the data ready</a></li>
+  <li><a href="#block-2-going-from-a-plot-to-a-prediction" id="toc-block-2-going-from-a-plot-to-a-prediction" class="nav-link" data-scroll-target="#block-2-going-from-a-plot-to-a-prediction">Block 2 — Going from a plot to a prediction</a></li>
+  <li><a href="#block-3-working-with-language" id="toc-block-3-working-with-language" class="nav-link" data-scroll-target="#block-3-working-with-language">Block 3 — Working with language</a></li>
+  <li><a href="#what-im-taking-into-block-4" id="toc-what-im-taking-into-block-4" class="nav-link" data-scroll-target="#what-im-taking-into-block-4">What I’m taking into Block 4</a></li>
+  </ul>
+</nav>
+    </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">MDS-CL Block 1: What happened to 11 penguins?</h1>
+<h1 class="title">My first three blocks in UBC’s MDS-CL program</h1>
 </div>
 
 <div>
   <div class="description">
-    Four weeks, four courses and one dataset. I used Python and R to answer the same question, then took a closer look at the rows I left out.
+    From cleaning penguin data in Python and R to breaking sentences into tokens, here’s what we learned in our first 12 weeks at UBC.
   </div>
 </div>
 
@@ -206,62 +182,60 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
              <p>Jason Hou </p>
           </div>
   </div>
-
+    
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">December 21, 2026</p>
+      <p class="date">December 22, 2026</p>
     </div>
   </div>
-
-
+  
+    
   </div>
-
+  
 
 
 </header>
 
 
-<p>I started with 344 penguins. One line of Python later, I had 333. I tried the same thing in R and got exactly the same number. Great, the code agreed. But did I actually need to leave out all 11?</p>
-<p>In <a href="../../posts/first-weeks/index.html">my first week at UBC</a>, I wrote about how familiar the material felt and how quickly the work piled up. Looking back at the first four weeks of MDS-CL, one thing I liked about taking four courses at once was getting to see the same problem from different angles.</p>
-<p>Here’s how the four <a href="https://masterdatascience.ubc.ca/programs/computational-linguistics">Block 1 courses</a> fit together for me, using an analysis I did with the <a href="https://allisonhorst.github.io/palmerpenguins/">Palmer Penguins dataset</a>.</p>
-<section id="two-languages-one-question" class="level2">
-<h2 class="anchored" data-anchor-id="two-languages-one-question">Two languages, one question</h2>
-<p>Could I tell which species a penguin belonged to just by measuring its bill?</p>
-<p>In <strong>DSCI 511 (Programming for Data Science)</strong>, we worked with Python data structures, loops and functions. We also looked at when to write our own code and when to reach for a library. For this analysis, I used <strong>pandas</strong> to work with the data and <strong>seaborn</strong> and <strong>Matplotlib</strong> to plot it.</p>
-<p>In <strong>DSCI 523 (Programming for Data Manipulation)</strong>, we used R to filter, group and reshape data. I used <strong>palmerpenguins</strong> to load the data and <strong>tidyr</strong> and <strong>ggplot2</strong> from the tidyverse to clean and plot it.</p>
-<p>Here’s the step that took me from 344 rows to 333 in both languages.</p>
-<p><strong>Python</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>clean_penguins <span class="op">=</span> penguins.dropna()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><strong>R</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>clean_penguins <span class="ot">&lt;-</span> penguins <span class="sc">|&gt;</span> <span class="fu">drop_na</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Both lines remove a row if <em>any</em> value is missing. That means a penguin with a perfectly good bill measurement could get dropped just because its sex wasn’t recorded.</p>
-<p>For my first question, I only needed species and bill length. So I went back to the <a href="https://github.com/mwaskom/seaborn-data/blob/master/penguins.csv">Python dataset</a> to check what would happen with a narrower filter.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>bills <span class="op">=</span> penguins.dropna(subset<span class="op">=</span>[<span class="st">"species"</span>, <span class="st">"bill_length_mm"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><strong>That leaves 342 penguins.</strong> Only two were missing the information I needed. I could have kept nine more penguins in the bill length comparison. The chart below and the plots in my original write-ups still use the 333 complete records.</p>
+<p>In <a href="../../posts/first-weeks/index.html">my first week at UBC</a>, I wrote about trying to fit all the readings, worksheets and labs into my schedule. Three blocks later, I’ve had a chance to look back at what we covered in those 12 weeks.</p>
+<p>I came into the program with a statistics background and some experience using Python and R. What brought me back to school was a question I’d been thinking about since my internship at Celestica. I’d worked with a database full of free-text comments. How could I turn those comments into something a model could use?</p>
+<p>It took until Block 3 for us to get to our first computational linguistics course. Along the way, I found a good example of how much our choices about data matter in a dataset about penguins.</p>
+<section id="block-1-getting-the-data-ready" class="level2">
+<h2 class="anchored" data-anchor-id="block-1-getting-the-data-ready">Block 1 — Getting the data ready</h2>
+<p>We spent the first four weeks programming in <strong>Python</strong> and <strong>R</strong>, working in the Unix shell and reviewing probability. I used <strong>Git</strong> to track changes and <strong>Quarto</strong> to put code, plots and explanations together on this site.</p>
+<p>I tried answering the same question in both languages. Could I tell which species a penguin belonged to from its bill length?</p>
+<p>In Python, I used <code>dropna()</code> from <strong>pandas</strong>. In R, I used <code>drop_na()</code> from <strong>tidyr</strong>. Both took me from 344 penguins to 333. At first, I was happy the numbers matched.</p>
+<p>Then I looked at what I’d thrown out. Both commands dropped a penguin if <em>any</em> value was missing, even if I had its species and bill length. When I <a href="https://github.com/mwaskom/seaborn-data/blob/master/penguins.csv">checked the data</a> using just those two columns, I could keep <strong>342 penguins</strong>. Nine of the 11 rows I’d dropped were useful after all.</p>
+<p>You can see the original analysis in <a href="../../posts/python_penguins_cs/index.html">Python</a> and <a href="../../posts/r_penguins_cs/index.html">R</a>.</p>
 </section>
-<section id="what-can-a-bill-tell-us" class="level2">
-<h2 class="anchored" data-anchor-id="what-can-a-bill-tell-us">What can a bill tell us?</h2>
-<p>In <strong>DSCI 551 (Descriptive Statistics and Probability for Data Science)</strong>, we studied distributions and conditional probability. The easiest way for me to explain why that matters is to flip the question around.</p>
-<ul>
-<li>If I know a penguin is an Adélie, how likely is it to have a short bill?</li>
-<li>If I know a penguin has a short bill, how likely is it to be an Adélie?</li>
-</ul>
-<p>In the first question, I’m only looking at Adélies. In the second, I’m looking at <em>all</em> the penguins with short bills. The answer now also depends on how common each species is in the sample.</p>
-<p>Adélies generally had shorter bills in my plots. Chinstraps and Gentoos were harder to tell apart, so I added body mass to the picture.</p>
+<section id="block-2-going-from-a-plot-to-a-prediction" class="level2">
+<h2 class="anchored" data-anchor-id="block-2-going-from-a-plot-to-a-prediction">Block 2 — Going from a plot to a prediction</h2>
+<p>In Block 2, we studied algorithms and data structures, visualization, statistical inference and supervised learning. The penguin example helped me connect the last three.</p>
+<p>I used <strong>seaborn</strong> and <strong>Matplotlib</strong> in Python and <strong>ggplot2</strong> in R to compare the species. Adélie penguins generally had shorter bills, but Chinstraps and Gentoos overlapped quite a bit. Adding body mass made the difference easier to see.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="../../images/penguins.png" class="img-fluid figure-img" alt="Scatterplot of bill length against body mass. Gentoo observations cluster farther right than Chinstrap observations at similar bill lengths."></p>
-<figcaption>Gentoo penguins tended to weigh more than Chinstraps, even where their bill lengths overlapped.</figcaption>
+<p><img src="../../images/penguins.png" class="img-fluid figure-img" alt="Bill length plotted against body mass. Gentoo penguins cluster farther to the right than Chinstraps at similar bill lengths."></p>
+<figcaption>In my original analysis of 333 complete records, Gentoo penguins tended to weigh more than Chinstraps with similar bill lengths.</figcaption>
 </figure>
 </div>
-<p>You can compare the plots and code in my <a href="../../posts/python_penguins_cs/index.html">Python analysis</a> and <a href="../../posts/r_penguins_cs/index.html">R analysis</a>.</p>
+<p>Looking at the plot, I had two questions. How much might the pattern change if we sampled another group of penguins? And if someone gave me measurements for a penguin I’d never seen, could I predict its species?</p>
+<p>The first question gets at statistical inference. The second is a classification problem. We learned about methods like <strong>k-nearest neighbours</strong> and <strong>decision trees</strong>, and why a model that gets the training examples right can still struggle with new ones.</p>
 </section>
-<section id="how-i-put-it-all-together" class="level2">
-<h2 class="anchored" data-anchor-id="how-i-put-it-all-together">How I put it all together</h2>
-<p><strong>DSCI 521 (Computing Platforms for Data Science)</strong> covered the Unix shell, version control and writing documents that combine code with explanations. This website is probably the easiest way to show how I’ve been using those skills.</p>
-<p>I use <strong>Git</strong> to track changes and <strong>Quarto</strong> to keep the code, charts and write-up together. From the terminal, I can run <code>quarto preview</code> to see how a post looks before sharing it. The project also has a <code>uv.lock</code> file for Python and an <code>renv.lock</code> file for R so I can recreate the environments behind the analyses.</p>
-<p>Coming into Block 1, I’d already used Python and R during my statistics degree. I expected to spend a lot of time comparing the syntax. What stuck with me was how easy it was to make the same decision twice without questioning it. Next time I see the row count drop, I’m going to ask which observations I lost and whether I needed to lose them.</p>
+<section id="block-3-working-with-language" class="level2">
+<h2 class="anchored" data-anchor-id="block-3-working-with-language">Block 3 — Working with language</h2>
+<p>Our first computational linguistics course, <strong>Corpus Linguistics</strong>, brought me back to those comments at Celestica. We learned about tokenization, or how to split text into the units a model works with.</p>
+<p>As a Blue Jays fan, I like this example.</p>
+<blockquote class="blockquote">
+<p>The Jays didn’t win.</p>
+</blockquote>
+<p>Depending on the tokenizer, “didn’t” might stay together or split into “did” and “n’t”. If I’m counting how often fans use negative expressions, that choice changes what I need to look for. A search for the token “not” alone would miss both versions.</p>
+<p>We also worked with <strong>SQL</strong> to query relational databases, studied multiple linear regression and learned how to compare models using cross-validation. I can see how I’d apply those ideas to the comments now. I’d use SQL to pull the relevant records, try different ways of representing the text and compare how well each approach works on held-out examples.</p>
+</section>
+<section id="what-im-taking-into-block-4" class="level2">
+<h2 class="anchored" data-anchor-id="what-im-taking-into-block-4">What I’m taking into Block 4</h2>
+<p>I’d already written plenty of code to clean data before coming to UBC. What I’m paying more attention to now is what disappears along the way. With the penguins, it was nine usable observations. With a sentence about the Jays, it could be the difference between a win and a loss.</p>
+<p><a href="https://masterdatascience.ubc.ca/programs/computational-linguistics">Explore the courses in UBC’s MDS-CL curriculum</a></p>
 
 
 </section>
@@ -278,7 +252,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
-        if (clz.startsWith('code-annotation-')) {
+        if (clz.startsWith('code-annotation-')) {                     
           return true;
         }
       }
@@ -298,11 +272,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
         button.setAttribute("data-bs-title", "Copied!");
-        tooltip = new bootstrap.Tooltip(button,
-          { trigger: "manual",
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
             customClass: "code-copy-button-tooltip",
             offset: [0, -8]});
-        tooltip.show();
+        tooltip.show();    
       }
       setTimeout(function() {
         if (tooltip) {
@@ -379,7 +353,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       if (onUntriggerFn) {
         config.onUntrigger = onUntriggerFn;
       }
-      window.tippy(el, config);
+      window.tippy(el, config); 
     }
     const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
     for (var i=0; i<noterefs.length; i++) {
@@ -454,7 +428,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       tippyHover(xref, undefined, function(instance) {
         instance.disable();
         let url = xref.getAttribute('href');
-        let hash = undefined;
+        let hash = undefined; 
         if (url.startsWith('#')) {
           hash = url;
         } else {
@@ -482,7 +456,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               if (note !== null) {
                 const html = processXRef(id, note);
                 instance.setContent(html);
-              }
+              } 
             }).finally(() => {
               instance.enable();
               instance.show();
@@ -506,7 +480,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               }
               const html = processXRef(null, note);
               instance.setContent(html);
-            }
+            } 
           }).finally(() => {
             instance.enable();
             instance.show();
@@ -546,7 +520,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               height = bottom - top;
             }
             if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it
+              // cook up a div (if necessary) and position it 
               let div = window.document.getElementById("code-annotation-line-highlight");
               if (div === null) {
                 div = window.document.createElement("div");
@@ -672,7 +646,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <div class="nav-footer">
     <div class="nav-footer-left">
       &nbsp;
-    </div>
+    </div>   
     <div class="nav-footer-center">
 <p>Jason Hou</p>
 </div>

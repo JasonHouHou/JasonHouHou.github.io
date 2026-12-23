@@ -1,69 +1,56 @@
 ---
-title: "MDS-CL Block 1: What happened to 11 penguins?"
+title: "My first three blocks in UBC’s MDS-CL program"
 author: "Jason Hou"
-date: 2026-12-21
-description: "Four weeks, four courses and one dataset. I used Python and R to answer the same question, then took a closer look at the rows I left out."
+date: 2026-12-22
+description: "From cleaning penguin data in Python and R to breaking sentences into tokens, here’s what we learned in our first 12 weeks at UBC."
 image: ../../images/penguins.png
-toc: false
+toc: true
 ---
 
-I started with 344 penguins. One line of Python later, I had 333. I tried the same thing in R and got exactly the same number. Great, the code agreed. But did I actually need to leave out all 11?
+In [my first week at UBC](../first-weeks/index.qmd), I wrote about trying to fit all the readings, worksheets and labs into my schedule. Three blocks later, I’ve had a chance to look back at what we covered in those 12 weeks.
 
-In [my first week at UBC](../first-weeks/index.qmd), I wrote about how familiar the material felt and how quickly the work piled up. Looking back at the first four weeks of MDS-CL, one thing I liked about taking four courses at once was getting to see the same problem from different angles.
+I came into the program with a statistics background and some experience using Python and R. What brought me back to school was a question I’d been thinking about since my internship at Celestica. I’d worked with a database full of free-text comments. How could I turn those comments into something a model could use?
 
-Here’s how the four [Block 1 courses](https://masterdatascience.ubc.ca/programs/computational-linguistics) fit together for me, using an analysis I did with the [Palmer Penguins dataset](https://allisonhorst.github.io/palmerpenguins/).
+It took until Block 3 for us to get to our first computational linguistics course. Along the way, I found a good example of how much our choices about data matter in a dataset about penguins.
 
-## Two languages, one question
+## Block 1 — Getting the data ready
 
-Could I tell which species a penguin belonged to just by measuring its bill?
+We spent the first four weeks programming in **Python** and **R**, working in the Unix shell and reviewing probability. I used **Git** to track changes and **Quarto** to put code, plots and explanations together on this site.
 
-In **DSCI 511 (Programming for Data Science)**, we worked with Python data structures, loops and functions. We also looked at when to write our own code and when to reach for a library. For this analysis, I used **pandas** to work with the data and **seaborn** and **Matplotlib** to plot it.
+I tried answering the same question in both languages. Could I tell which species a penguin belonged to from its bill length?
 
-In **DSCI 523 (Programming for Data Manipulation)**, we used R to filter, group and reshape data. I used **palmerpenguins** to load the data and **tidyr** and **ggplot2** from the tidyverse to clean and plot it.
+In Python, I used `dropna()` from **pandas**. In R, I used `drop_na()` from **tidyr**. Both took me from 344 penguins to 333. At first, I was happy the numbers matched.
 
-Here's the step that took me from 344 rows to 333 in both languages.
+Then I looked at what I’d thrown out. Both commands dropped a penguin if *any* value was missing, even if I had its species and bill length. When I [checked the data](https://github.com/mwaskom/seaborn-data/blob/master/penguins.csv) using just those two columns, I could keep **342 penguins**. Nine of the 11 rows I’d dropped were useful after all.
 
-**Python**
+You can see the original analysis in [Python](../python_penguins_cs/index.qmd) and [R](../r_penguins_cs/index.qmd).
 
-```python
-clean_penguins = penguins.dropna()
-```
+## Block 2 — Going from a plot to a prediction
 
-**R**
+In Block 2, we studied algorithms and data structures, visualization, statistical inference and supervised learning. The penguin example helped me connect the last three.
 
-```r
-clean_penguins <- penguins |> drop_na()
-```
+I used **seaborn** and **Matplotlib** in Python and **ggplot2** in R to compare the species. Adélie penguins generally had shorter bills, but Chinstraps and Gentoos overlapped quite a bit. Adding body mass made the difference easier to see.
 
-Both lines remove a row if *any* value is missing. That means a penguin with a perfectly good bill measurement could get dropped just because its sex wasn’t recorded.
+![In my original analysis of 333 complete records, Gentoo penguins tended to weigh more than Chinstraps with similar bill lengths.](../../images/penguins.png){fig-alt="Bill length plotted against body mass. Gentoo penguins cluster farther to the right than Chinstraps at similar bill lengths."}
 
-For my first question, I only needed species and bill length. So I went back to the [Python dataset](https://github.com/mwaskom/seaborn-data/blob/master/penguins.csv) to check what would happen with a narrower filter.
+Looking at the plot, I had two questions. How much might the pattern change if we sampled another group of penguins? And if someone gave me measurements for a penguin I’d never seen, could I predict its species?
 
-```python
-bills = penguins.dropna(subset=["species", "bill_length_mm"])
-```
+The first question gets at statistical inference. The second is a classification problem. We learned about methods like **k-nearest neighbours** and **decision trees**, and why a model that gets the training examples right can still struggle with new ones.
 
-**That leaves 342 penguins.** Only two were missing the information I needed. I could have kept nine more penguins in the bill length comparison. The chart below and the plots in my original write-ups still use the 333 complete records.
+## Block 3 — Working with language
 
-## What can a bill tell us?
+Our first computational linguistics course, **Corpus Linguistics**, brought me back to those comments at Celestica. We learned about tokenization, or how to split text into the units a model works with.
 
-In **DSCI 551 (Descriptive Statistics and Probability for Data Science)**, we studied distributions and conditional probability. The easiest way for me to explain why that matters is to flip the question around.
+As a Blue Jays fan, I like this example.
 
-- If I know a penguin is an Adélie, how likely is it to have a short bill?
-- If I know a penguin has a short bill, how likely is it to be an Adélie?
+> The Jays didn’t win.
 
-In the first question, I’m only looking at Adélies. In the second, I’m looking at *all* the penguins with short bills. The answer now also depends on how common each species is in the sample.
+Depending on the tokenizer, “didn’t” might stay together or split into “did” and “n’t”. If I’m counting how often fans use negative expressions, that choice changes what I need to look for. A search for the token “not” alone would miss both versions.
 
-Adélies generally had shorter bills in my plots. Chinstraps and Gentoos were harder to tell apart, so I added body mass to the picture.
+We also worked with **SQL** to query relational databases, studied multiple linear regression and learned how to compare models using cross-validation. I can see how I’d apply those ideas to the comments now. I’d use SQL to pull the relevant records, try different ways of representing the text and compare how well each approach works on held-out examples.
 
-![Gentoo penguins tended to weigh more than Chinstraps, even where their bill lengths overlapped.](../../images/penguins.png){fig-alt="Scatterplot of bill length against body mass. Gentoo observations cluster farther right than Chinstrap observations at similar bill lengths."}
+## What I’m taking into Block 4
 
-You can compare the plots and code in my [Python analysis](../python_penguins_cs/index.qmd) and [R analysis](../r_penguins_cs/index.qmd).
+I’d already written plenty of code to clean data before coming to UBC. What I’m paying more attention to now is what disappears along the way. With the penguins, it was nine usable observations. With a sentence about the Jays, it could be the difference between a win and a loss.
 
-## How I put it all together
-
-**DSCI 521 (Computing Platforms for Data Science)** covered the Unix shell, version control and writing documents that combine code with explanations. This website is probably the easiest way to show how I’ve been using those skills.
-
-I use **Git** to track changes and **Quarto** to keep the code, charts and write-up together. From the terminal, I can run `quarto preview` to see how a post looks before sharing it. The project also has a `uv.lock` file for Python and an `renv.lock` file for R so I can recreate the environments behind the analyses.
-
-Coming into Block 1, I’d already used Python and R during my statistics degree. I expected to spend a lot of time comparing the syntax. What stuck with me was how easy it was to make the same decision twice without questioning it. Next time I see the row count drop, I’m going to ask which observations I lost and whether I needed to lose them.
+[Explore the courses in UBC’s MDS-CL curriculum](https://masterdatascience.ubc.ca/programs/computational-linguistics)

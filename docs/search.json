@@ -4,7 +4,7 @@
     "href": "blog.html",
     "title": "Blog",
     "section": "",
-    "text": "Notes on campus life and studying computational linguistics at UBC.\n\n\n\n\n\n\n\n  \n\n    \n\n    \n      Dec 21, 2026 · 4 min read\n      MDS-CL Block 1: What happened to 11 penguins?\n      Four weeks, four courses and one dataset. I used Python and R to answer the same question, then took a closer look at the rows I left out.\n      Read post →\n    \n  \n\n\n\n  \n\n    \n\n    \n      Sep 10, 2026 · 1 min read\n      My First Week in MDS-CL at UBC\n      How I found three study buddies from Taiwan and what surprised me about the workload between lectures.\n      Read post →\n    \n  \n\n\nNo matching items"
+    "text": "Notes on campus life and studying computational linguistics at UBC.\n\n\n\n\n\n\n\n  \n\n    \n\n    \n      Dec 22, 2026 · 4 min read\n      My first three blocks in UBC’s MDS-CL program\n      From cleaning penguin data in Python and R to breaking sentences into tokens, here’s what we learned in our first 12 weeks at UBC.\n      Read post →\n    \n  \n\n\n\n  \n\n    \n\n    \n      Sep 10, 2026 · 1 min read\n      My First Week in MDS-CL at UBC\n      How I found three study buddies from Taiwan and what surprised me about the workload between lectures.\n      Read post →\n    \n  \n\n\nNo matching items"
   },
   {
     "objectID": "index.html",
@@ -135,9 +135,9 @@
   {
     "objectID": "posts/block-1/index.html",
     "href": "posts/block-1/index.html",
-    "title": "MDS-CL Block 1: What happened to 11 penguins?",
+    "title": "My first three blocks in UBC’s MDS-CL program",
     "section": "",
-    "text": "I started with 344 penguins. One line of Python later, I had 333. I tried the same thing in R and got exactly the same number. Great, the code agreed. But did I actually need to leave out all 11?\nIn my first week at UBC, I wrote about how familiar the material felt and how quickly the work piled up. Looking back at the first four weeks of MDS-CL, one thing I liked about taking four courses at once was getting to see the same problem from different angles.\nHere’s how the four Block 1 courses fit together for me, using an analysis I did with the Palmer Penguins dataset."
+    "text": "In my first week at UBC, I wrote about trying to fit all the readings, worksheets and labs into my schedule. Three blocks later, I’ve had a chance to look back at what we covered in those 12 weeks.\nI came into the program with a statistics background and some experience using Python and R. What brought me back to school was a question I’d been thinking about since my internship at Celestica. I’d worked with a database full of free-text comments. How could I turn those comments into something a model could use?\nIt took until Block 3 for us to get to our first computational linguistics course. Along the way, I found a good example of how much our choices about data matter in a dataset about penguins."
   },
   {
     "objectID": "posts/block-1/index.html#two-languages-one-question",
@@ -222,5 +222,33 @@
     "title": "About Me",
     "section": "Outside of work",
     "text": "Outside of work\nI’m a huge baseball fan. I may be back in Vancouver, but my team is still the Toronto Blue Jays. I also follow Formula 1.\nI love exploring Vancouver with friends, whether we’re checking out a new neighbourhood or heading out for a hike. I’m always up for a game of badminton or pickleball, and I trade my golf clubs for a snowboard when winter rolls around."
+  },
+  {
+    "objectID": "posts/block-1/index.html#block-1-getting-the-data-ready",
+    "href": "posts/block-1/index.html#block-1-getting-the-data-ready",
+    "title": "My first three blocks in UBC’s MDS-CL program",
+    "section": "Block 1 — Getting the data ready",
+    "text": "Block 1 — Getting the data ready\nWe spent the first four weeks programming in Python and R, working in the Unix shell and reviewing probability. I used Git to track changes and Quarto to put code, plots and explanations together on this site.\nI tried answering the same question in both languages. Could I tell which species a penguin belonged to from its bill length?\nIn Python, I used dropna() from pandas. In R, I used drop_na() from tidyr. Both took me from 344 penguins to 333. At first, I was happy the numbers matched.\nThen I looked at what I’d thrown out. Both commands dropped a penguin if any value was missing, even if I had its species and bill length. When I checked the data using just those two columns, I could keep 342 penguins. Nine of the 11 rows I’d dropped were useful after all.\nYou can see the original analysis in Python and R."
+  },
+  {
+    "objectID": "posts/block-1/index.html#block-2-going-from-a-plot-to-a-prediction",
+    "href": "posts/block-1/index.html#block-2-going-from-a-plot-to-a-prediction",
+    "title": "My first three blocks in UBC’s MDS-CL program",
+    "section": "Block 2 — Going from a plot to a prediction",
+    "text": "Block 2 — Going from a plot to a prediction\nIn Block 2, we studied algorithms and data structures, visualization, statistical inference and supervised learning. The penguin example helped me connect the last three.\nI used seaborn and Matplotlib in Python and ggplot2 in R to compare the species. Adélie penguins generally had shorter bills, but Chinstraps and Gentoos overlapped quite a bit. Adding body mass made the difference easier to see.\n\n\n\nIn my original analysis of 333 complete records, Gentoo penguins tended to weigh more than Chinstraps with similar bill lengths.\n\n\nLooking at the plot, I had two questions. How much might the pattern change if we sampled another group of penguins? And if someone gave me measurements for a penguin I’d never seen, could I predict its species?\nThe first question gets at statistical inference. The second is a classification problem. We learned about methods like k-nearest neighbours and decision trees, and why a model that gets the training examples right can still struggle with new ones."
+  },
+  {
+    "objectID": "posts/block-1/index.html#block-3-working-with-language",
+    "href": "posts/block-1/index.html#block-3-working-with-language",
+    "title": "My first three blocks in UBC’s MDS-CL program",
+    "section": "Block 3 — Working with language",
+    "text": "Block 3 — Working with language\nOur first computational linguistics course, Corpus Linguistics, brought me back to those comments at Celestica. We learned about tokenization, or how to split text into the units a model works with.\nAs a Blue Jays fan, I like this example.\n\nThe Jays didn’t win.\n\nDepending on the tokenizer, “didn’t” might stay together or split into “did” and “n’t”. If I’m counting how often fans use negative expressions, that choice changes what I need to look for. A search for the token “not” alone would miss both versions.\nWe also worked with SQL to query relational databases, studied multiple linear regression and learned how to compare models using cross-validation. I can see how I’d apply those ideas to the comments now. I’d use SQL to pull the relevant records, try different ways of representing the text and compare how well each approach works on held-out examples."
+  },
+  {
+    "objectID": "posts/block-1/index.html#what-im-taking-into-block-4",
+    "href": "posts/block-1/index.html#what-im-taking-into-block-4",
+    "title": "My first three blocks in UBC’s MDS-CL program",
+    "section": "What I’m taking into Block 4",
+    "text": "What I’m taking into Block 4\nI’d already written plenty of code to clean data before coming to UBC. What I’m paying more attention to now is what disappears along the way. With the penguins, it was nine usable observations. With a sentence about the Jays, it could be the difference between a win and a loss.\nExplore the courses in UBC’s MDS-CL curriculum"
   }
 ]
