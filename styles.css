@@ -114,17 +114,12 @@ h1, h2, h3, .navbar-brand {
 }
 
 .blog-page main {
-  width: min(100%, 1050px);
+  width: min(100%, 850px);
   margin-inline: auto;
   padding-block: clamp(1rem, 4vw, 3rem);
 }
-.blog-page h1 {
-  font-size: clamp(2.8rem, 6vw, 4rem);
-  margin: 0;
-}
 .blog-page main > p {
   max-width: 60ch;
-  font-size: 1.15rem;
   margin-bottom: 2rem;
 }
 .post-preview > a {
@@ -138,18 +133,20 @@ h1, h2, h3, .navbar-brand {
   text-decoration: none;
 }
 .post-preview img {
-  width: 46%;
+  width: 36%;
   object-fit: cover;
 }
 .post-copy {
   align-self: center;
-  padding: clamp(1.4rem, 4vw, 3rem);
+  padding: clamp(1rem, 2.5vw, 1.6rem);
+  font-size: .94rem;
+  line-height: 1.5;
 }
 .post-copy h2 {
   text-wrap: balance;
-  margin: .7rem 0;
-  font-size: clamp(1.65rem, 3vw, 2.4rem);
-  line-height: 1.15;
+  margin: .4rem 0;
+  padding-bottom: 0;
+  font-size: clamp(1.2rem, 2vw, 1.4rem);
   border: none;
 }
 .post-link { color: var(--teal); font-weight: 650; }
@@ -159,5 +156,5 @@ h1, h2, h3, .navbar-brand {
 }
 @media (max-width: 760px) {
   .post-preview > a { flex-direction: column; }
-  .post-preview img { width: 100%; aspect-ratio: 16 / 10; }
+  .post-preview img { width: 100%; height: clamp(135px, 40vw, 200px); }
 }
