@@ -4,14 +4,70 @@
     "href": "blog.html",
     "title": "Blog",
     "section": "",
-    "text": "Identify a Penguin by Its Bill Length (R)\n\n\n\n\n\n\n\n\nSep 25, 2026\n\n\nJason Hou\n\n\n\n\n\n\n\n\n\n\n\n\nIdentify a Penguin by Its Bill Length (Python)\n\n\n\n\n\n\n\n\nSep 24, 2026\n\n\nJason Hou\n\n\n\n\n\n\n\n\n\n\n\n\nMy First Week in MDS-CL\n\n\n\n\n\n\n\n\nSep 10, 2026\n\n\nJason Hou\n\n\n\n\n\nNo matching items"
+    "text": "Notes on campus life and studying computational linguistics at UBC.\n\n\n\n\n\n\n\n  \n\n    \n\n    \n      Dec 22, 2026 · 5 min read\n      My first three blocks in UBC’s MDS-CL program\n      From cleaning penguin data in Python and R to breaking sentences into tokens, here’s what we learned in our first 12 weeks at UBC.\n      Read post →\n    \n  \n\n\n\n  \n\n    \n\n    \n      Sep 10, 2026 · 1 min read\n      My First Week in MDS-CL at UBC\n      How I found three study buddies from Taiwan and what surprised me about the workload between lectures.\n      Read post →\n    \n  \n\n\nNo matching items"
   },
   {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "Jason Hou",
+    "title": "Hi, I’m Jason.",
     "section": "",
-    "text": "Hi! My name is Jason, and I’m originally from Taiwan. I completed high school in Vancouver before moving to Toronto, where I studied Statistics at the University of Toronto Scarborough.\nI am currently pursuing the Master of Data Science in Computational Linguistics (MDS-CL) at the University of British Columbia. Through the program, I hope to strengthen my skills in data science, statistics, programming, and machine learning as I work toward my goal of becoming a Data Scientist.\nOutside of academics, I enjoy watching Toronto Blue Jays baseball and playing golf in my free time."
+    "text": "Data science & computational linguistics\n\n\nI’m studying computational linguistics in UBC’s Master of Data Science program. I’m especially interested in how machine learning can help us make sense of free-text comments.\nI studied statistics at the University of Toronto Scarborough and built dashboards at Celestica and the Ontario Ministry of Education.\nView my work More about me"
+  },
+  {
+    "objectID": "index.html#can-bill-length-tell-penguin-species-apart",
+    "href": "index.html#can-bill-length-tell-penguin-species-apart",
+    "title": "Hi, I’m Jason.",
+    "section": "Can bill length tell penguin species apart?",
+    "text": "Can bill length tell penguin species apart?\nI compared three species in the Palmer Penguins dataset and found where bill length falls short. Body mass offers another clue."
+  },
+  {
+    "objectID": "posts/python_penguins_cs/index.html",
+    "href": "posts/python_penguins_cs/index.html",
+    "title": "Identify a Penguin by Its Bill Length (Python)",
+    "section": "",
+    "text": "Research Question: Can we distinguish penguin species based on bill length?\nThis analysis explores the Palmer Penguins dataset to examine how bill length varies across penguin species and whether other characteristics, such as sex and body mass, are related to bill length.\nData: Palmer Penguins, Palmer Station Antarctica LTER."
+  },
+  {
+    "objectID": "posts/python_penguins_cs/index.html#introduction",
+    "href": "posts/python_penguins_cs/index.html#introduction",
+    "title": "Identify a Penguin by Its Bill Length (Python)",
+    "section": "",
+    "text": "Research Question: Can we distinguish penguin species based on bill length?\nThis analysis explores the Palmer Penguins dataset to examine how bill length varies across penguin species and whether other characteristics, such as sex and body mass, are related to bill length.\nData: Palmer Penguins, Palmer Station Antarctica LTER."
+  },
+  {
+    "objectID": "posts/python_penguins_cs/index.html#load-libraries",
+    "href": "posts/python_penguins_cs/index.html#load-libraries",
+    "title": "Identify a Penguin by Its Bill Length (Python)",
+    "section": "Load Libraries",
+    "text": "Load Libraries\n\nimport pandas as pd\nimport seaborn as sns\nimport matplotlib.pyplot as plt"
+  },
+  {
+    "objectID": "posts/python_penguins_cs/index.html#the-penguins-dataset",
+    "href": "posts/python_penguins_cs/index.html#the-penguins-dataset",
+    "title": "Identify a Penguin by Its Bill Length (Python)",
+    "section": "The Penguins Dataset",
+    "text": "The Penguins Dataset\n\npenguins = sns.load_dataset(\"penguins\")\n\npenguins.head()\n\n\n\n\n\n\n\n\nspecies\nisland\nbill_length_mm\nbill_depth_mm\nflipper_length_mm\nbody_mass_g\nsex\n\n\n\n\n0\nAdelie\nTorgersen\n39.1\n18.7\n181.0\n3750.0\nMale\n\n\n1\nAdelie\nTorgersen\n39.5\n17.4\n186.0\n3800.0\nFemale\n\n\n2\nAdelie\nTorgersen\n40.3\n18.0\n195.0\n3250.0\nFemale\n\n\n3\nAdelie\nTorgersen\nNaN\nNaN\nNaN\nNaN\nNaN\n\n\n4\nAdelie\nTorgersen\n36.7\n19.3\n193.0\n3450.0\nFemale"
+  },
+  {
+    "objectID": "posts/python_penguins_cs/index.html#data-cleaning-remove-nas",
+    "href": "posts/python_penguins_cs/index.html#data-cleaning-remove-nas",
+    "title": "Identify a Penguin by Its Bill Length (Python)",
+    "section": "Data Cleaning (Remove NAs)",
+    "text": "Data Cleaning (Remove NAs)\n\nclean_penguins = penguins.dropna()\n\nclean_penguins.head()\n\n\n\n\n\n\n\n\nspecies\nisland\nbill_length_mm\nbill_depth_mm\nflipper_length_mm\nbody_mass_g\nsex\n\n\n\n\n0\nAdelie\nTorgersen\n39.1\n18.7\n181.0\n3750.0\nMale\n\n\n1\nAdelie\nTorgersen\n39.5\n17.4\n186.0\n3800.0\nFemale\n\n\n2\nAdelie\nTorgersen\n40.3\n18.0\n195.0\n3250.0\nFemale\n\n\n4\nAdelie\nTorgersen\n36.7\n19.3\n193.0\n3450.0\nFemale\n\n\n5\nAdelie\nTorgersen\n39.3\n20.6\n190.0\n3650.0\nMale\n\n\n\n\n\n\n\n\nprint(\"Original number of rows:\", len(penguins))\nprint(\"Number of rows after removing NAs:\", len(clean_penguins))\n\nOriginal number of rows: 344\nNumber of rows after removing NAs: 333"
+  },
+  {
+    "objectID": "posts/python_penguins_cs/index.html#graphs",
+    "href": "posts/python_penguins_cs/index.html#graphs",
+    "title": "Identify a Penguin by Its Bill Length (Python)",
+    "section": "Graphs",
+    "text": "Graphs\n\nIs There a Difference in Bill Length Among Penguin Species?\n\nsns.boxplot(\n    data=clean_penguins,\n    x=\"species\",\n    y=\"bill_length_mm\",\n    hue=\"species\"\n)\n\nplt.xlabel(\"Species\")\nplt.ylabel(\"Bill Length (mm)\")\nplt.title(\"Bill Length by Penguin Species\")\nplt.show()\n\n\n\n\n\n\n\nFigure 1: Distribution of bill length across penguin species.\n\n\n\n\n\n\nFrom the boxplot above, Adelie penguins generally have shorter bills than Chinstrap and Gentoo penguins. However, the bill lengths of Chinstrap and Gentoo penguins overlap considerably, making them more difficult to distinguish using bill length alone.\n\n\n\nIs There a Difference in Bill Length Between Sexes?\n\nsns.catplot(\n    data=clean_penguins,\n    x=\"sex\",\n    y=\"bill_length_mm\",\n    hue=\"sex\",\n    col=\"species\",\n    kind=\"box\"\n)\n\nplt.show()\n\n\n\n\n\n\n\nFigure 2: Distribution of bill length by sex across penguin species.\n\n\n\n\n\n\nAcross all three penguin species, males generally have longer bills than females. This suggests that sex may also be an important factor when using bill length to distinguish penguins.\n\n\n\nIs There a Relationship Between Bill Length and Body Mass?\n\nsns.lmplot(\n    data=clean_penguins,\n    x=\"body_mass_g\",\n    y=\"bill_length_mm\",\n    hue=\"species\"\n)\n\nplt.xlabel(\"Body Mass (g)\")\nplt.ylabel(\"Bill Length (mm)\")\nplt.show()\n\n\n\n\n\n\n\nFigure 3: Relationship between bill length and body mass across penguin species.\n\n\n\n\n\n\nFor all three species, the fitted lines suggest a positive association between body mass and bill length: penguins with greater body mass tend to have longer bills. An interesting observation is that Chinstrap penguins tend to have relatively long bills despite having lower body mass than Gentoo penguins. Gentoo penguins generally have greater body mass, suggesting that body mass may provide additional information for distinguishing Gentoo from Chinstrap penguins."
+  },
+  {
+    "objectID": "posts/python_penguins_cs/index.html#conclusion",
+    "href": "posts/python_penguins_cs/index.html#conclusion",
+    "title": "Identify a Penguin by Its Bill Length (Python)",
+    "section": "Conclusion",
+    "text": "Conclusion\n\nThe analysis suggests that bill length is useful for distinguishing Adelie penguins from Chinstrap and Gentoo penguins, as Adelie penguins generally have shorter bills. However, bill length alone is less effective for distinguishing between Chinstrap and Gentoo penguins because their bill-length distributions overlap. Body mass provides additional information, as Gentoo penguins tend to have substantially greater body mass than Chinstrap penguins. Therefore, using multiple characteristics, such as bill length and body mass, may be more effective for distinguishing among the three penguin species."
   },
   {
     "objectID": "posts/r_penguins_cs/index.html",
@@ -65,92 +121,127 @@
   {
     "objectID": "posts/first-weeks/index.html",
     "href": "posts/first-weeks/index.html",
-    "title": "My First Week in MDS-CL",
+    "title": "My First Week in MDS-CL at UBC",
     "section": "",
-    "text": "Studying at the IKB Learning Centre on UBC\n\n\nDuring our second day of orientation, I found out that there were three other Taiwanese students in our MDS-CL cohort. Since then, we have been going to classes, having lunch, and studying together on campus.\nThe first week’s class material wasn’t too difficult for me. I had some prior experience with Python, R, and statistics from my undergraduate studies, so I was able to keep up with the course material without too much stress.\nHowever, I was quite surprised by the amount of coursework in the program. I knew that we would have lab assignments due every week, but I wasn’t expecting some courses to also require pre-lecture videos and readings, along with worksheets to complete after each lecture. It definitely made me realize how fast-paced and intensive the program would be."
+    "text": "On the second day of orientation, I found out that three other students in my cohort were also from Taiwan. A few days later, the four of us already had a routine. We’d go to class together, grab lunch, then find a spot on campus to study.\nOne week into UBC’s Master of Data Science in Computational Linguistics (MDS-CL), I’m glad I found study buddies so early."
   },
   {
-    "objectID": "posts/python_penguins_cs/index.html",
-    "href": "posts/python_penguins_cs/index.html",
-    "title": "Identify a Penguin by Its Bill Length (Python)",
+    "objectID": "posts/first-weeks/index.html#the-part-i-hadnt-planned-for",
+    "href": "posts/first-weeks/index.html#the-part-i-hadnt-planned-for",
+    "title": "My First Week in MDS-CL at UBC",
+    "section": "The part I hadn’t planned for",
+    "text": "The part I hadn’t planned for\nDuring my undergrad at the University of Toronto Scarborough, I studied statistics and worked with both Python and R, so a lot of the first week’s material felt familiar. What caught me off guard was how much work fit around each lecture.\nGoing in, I knew I’d have labs due every week. What I hadn’t factored in was that some courses also had videos to watch and readings to finish before class, followed by a worksheet after each lecture.\nA week ago, if you’d asked me what my schedule looked like, I would’ve told you about my classes and lab deadlines. Now I’d probably start with everything that happens in between, including lunch with my three new study buddies."
+  },
+  {
+    "objectID": "posts/block-1/index.html",
+    "href": "posts/block-1/index.html",
+    "title": "My first three blocks in UBC’s MDS-CL program",
     "section": "",
-    "text": "Research Question: Can we distinguish penguin species based on bill length?\nThis analysis explores the Palmer Penguins dataset to examine how bill length varies across penguin species and whether other characteristics, such as sex and body mass, are related to bill length.\nData: Palmer Penguins, Palmer Station Antarctica LTER."
+    "text": "In my first week at UBC, I wrote about trying to fit all the readings, worksheets and labs into my schedule. Three blocks later, I’ve had a chance to look back at what we covered in those 12 weeks.\nI came into the program with a statistics background and some experience using Python and R. What brought me back to school was a question I’d been thinking about since my internship at Celestica. I’d worked with a database full of free-text comments. How could I turn those comments into something a model could use?\nIt took until Block 3 for us to get to our first computational linguistics course. Along the way, I found a good example of how much our choices about data matter in a dataset about penguins."
   },
   {
-    "objectID": "posts/python_penguins_cs/index.html#introduction",
-    "href": "posts/python_penguins_cs/index.html#introduction",
-    "title": "Identify a Penguin by Its Bill Length (Python)",
+    "objectID": "posts/block-1/index.html#block-1-getting-the-data-ready",
+    "href": "posts/block-1/index.html#block-1-getting-the-data-ready",
+    "title": "My first three blocks in UBC’s MDS-CL program",
+    "section": "Block 1 — Getting the data ready",
+    "text": "Block 1 — Getting the data ready\nWe spent the first four weeks programming in Python and R, working in the Unix shell and reviewing probability. I used Git to track changes and Quarto to put code, plots and explanations together on this site.\nI tried answering the same question in both languages. Could I tell which species a penguin belonged to from its bill length?\nIn Python, I used dropna() from pandas. In R, I used drop_na() from tidyr. Both took me from 344 penguins to 333. At first, I was happy the numbers matched.\nThen I looked at what I’d thrown out. Both commands dropped a penguin if any value was missing, even if I had its species and bill length. When I checked the data using just those two columns, I could keep 342 penguins. Nine of the 11 rows I’d dropped were useful after all.\nYou can see the original analysis in Python and R."
+  },
+  {
+    "objectID": "posts/block-1/index.html#block-2-going-from-a-plot-to-a-prediction",
+    "href": "posts/block-1/index.html#block-2-going-from-a-plot-to-a-prediction",
+    "title": "My first three blocks in UBC’s MDS-CL program",
+    "section": "Block 2 — Going from a plot to a prediction",
+    "text": "Block 2 — Going from a plot to a prediction\nIn Block 2, we studied algorithms and data structures, visualization, statistical inference and supervised learning. The penguin example helped me connect the last three.\nIn Block 2, we learned to visualize data in Python with Altair. One way to think about building a chart in Altair is to decide what each axis and colour should represent.\nTake the scatterplot from my earlier penguin analysis. Bill length alone helped me spot Adélies, which generally had shorter bills. Chinstraps and Gentoos were harder to tell apart. Plotting body mass on the horizontal axis and bill length on the vertical axis, with a different colour for each species, made the difference easier to see.\n\n\n\nIn my original analysis of 333 complete records, Gentoo penguins tended to weigh more than Chinstraps with similar bill lengths.\n\n\nLooking at the plot, I had two questions. How much might the pattern change if we sampled another group of penguins? And if someone gave me measurements for a penguin I’d never seen, could I predict its species?\nThe first question gets at statistical inference. The second is a classification problem. We learned about methods like k-nearest neighbours and decision trees, and why a model that gets the training examples right can still struggle with new ones."
+  },
+  {
+    "objectID": "posts/block-1/index.html#block-3-working-with-language",
+    "href": "posts/block-1/index.html#block-3-working-with-language",
+    "title": "My first three blocks in UBC’s MDS-CL program",
+    "section": "Block 3 — Working with language",
+    "text": "Block 3 — Working with language\nOur first computational linguistics course, Corpus Linguistics, brought me back to those comments at Celestica. We learned about tokenization, or how to split text into the units a model works with.\nAs a Blue Jays fan, I like this example.\n\nThe Jays didn’t win.\n\nDepending on the tokenizer, “didn’t” might stay together or split into “did” and “n’t”. If I’m counting how often fans use negative expressions, that choice changes what I need to look for. A search for the token “not” alone would miss both versions.\n\nWhat could a space before a comma tell us?\nFor our COLX 521 group project, we tried to predict a writer’s first language from posts they’d written in English. One of the things we looked at was the difference between “Go, Jays!” and “Go , Jays!” Same words, one extra space.\nThat’s the kind of thing I might normally clean up without thinking twice. For this project, we wanted to know whether spacing patterns across a post could help a classifier. We used Beautiful Soup to extract text from HTML, spaCy to identify parts of speech and scikit-learn to compare models.\nWe trained a logistic regression model on 240 posts from four language groups. With all three groups of features, it got 43 of 80 development posts right. When we retrained it using just punctuation and sentence features, it got six more posts right. The same change hurt our nearest-neighbours model. I liked that we could ask exactly the same question about two models and get different answers.\nSee the project results or view the code on UBC GitHub (UBC sign-in may be required).\n\n\nConnecting the other courses\nWe also worked with SQL to query relational databases, studied multiple linear regression and learned how to compare models using cross-validation. I can see how I’d apply those ideas to the comments now. I’d use SQL to pull the relevant records, try different ways of representing the text and compare how well each approach works on held-out examples."
+  },
+  {
+    "objectID": "posts/block-1/index.html#what-im-taking-into-block-4",
+    "href": "posts/block-1/index.html#what-im-taking-into-block-4",
+    "title": "My first three blocks in UBC’s MDS-CL program",
+    "section": "What I’m taking into Block 4",
+    "text": "What I’m taking into Block 4\nI’d already written plenty of code to clean data before coming to UBC. What I’m paying more attention to now is what disappears along the way. With the penguins, it was nine usable observations. With a sentence about the Jays, it could be the difference between a win and a loss.\nExplore the courses in UBC’s MDS-CL curriculum"
+  },
+  {
+    "objectID": "projects.html",
+    "href": "projects.html",
+    "title": "Projects",
     "section": "",
-    "text": "Research Question: Can we distinguish penguin species based on bill length?\nThis analysis explores the Palmer Penguins dataset to examine how bill length varies across penguin species and whether other characteristics, such as sex and body mass, are related to bill length.\nData: Palmer Penguins, Palmer Station Antarctica LTER."
+    "text": "UBC COLX 521 · Python · Beautiful Soup · spaCy · scikit-learn\nCould patterns in English writing help us predict a writer’s first language? For our Corpus Linguistics group project, we extracted English posts from HTML and compared three classifiers using patterns in punctuation spacing, sentence structure and parts of speech.\nWhat we found. In our four-language experiment, logistic regression with punctuation and sentence features correctly classified 49 of 80 development posts (61.25%). Adding part-of-speech features reduced that to 43 of 80 (53.75%). We used these results to compare models, so the scores describe performance on the development set.\nRead about the experiment in my Block 3 recap\nView project on UBC GitHub\nUBC sign-in may be required."
   },
   {
-    "objectID": "posts/python_penguins_cs/index.html#load-libraries",
-    "href": "posts/python_penguins_cs/index.html#load-libraries",
-    "title": "Identify a Penguin by Its Bill Length (Python)",
-    "section": "Load Libraries",
-    "text": "Load Libraries\n\nimport pandas as pd\nimport seaborn as sns\nimport matplotlib.pyplot as plt"
+    "objectID": "projects.html#native-language-identification",
+    "href": "projects.html#native-language-identification",
+    "title": "Projects",
+    "section": "",
+    "text": "UBC COLX 521 · Python · Beautiful Soup · spaCy · scikit-learn\nCould patterns in English writing help us predict a writer’s first language? For our Corpus Linguistics group project, we extracted English posts from HTML and compared three classifiers using patterns in punctuation spacing, sentence structure and parts of speech.\nWhat we found. In our four-language experiment, logistic regression with punctuation and sentence features correctly classified 49 of 80 development posts (61.25%). Adding part-of-speech features reduced that to 43 of 80 (53.75%). We used these results to compare models, so the scores describe performance on the development set.\nRead about the experiment in my Block 3 recap\nView project on UBC GitHub\nUBC sign-in may be required."
   },
   {
-    "objectID": "posts/python_penguins_cs/index.html#the-penguins-dataset",
-    "href": "posts/python_penguins_cs/index.html#the-penguins-dataset",
-    "title": "Identify a Penguin by Its Bill Length (Python)",
-    "section": "The Penguins Dataset",
-    "text": "The Penguins Dataset\n\npenguins = sns.load_dataset(\"penguins\")\n\npenguins.head()\n\n\n\n\n\n\n\n\nspecies\nisland\nbill_length_mm\nbill_depth_mm\nflipper_length_mm\nbody_mass_g\nsex\n\n\n\n\n0\nAdelie\nTorgersen\n39.1\n18.7\n181.0\n3750.0\nMale\n\n\n1\nAdelie\nTorgersen\n39.5\n17.4\n186.0\n3800.0\nFemale\n\n\n2\nAdelie\nTorgersen\n40.3\n18.0\n195.0\n3250.0\nFemale\n\n\n3\nAdelie\nTorgersen\nNaN\nNaN\nNaN\nNaN\nNaN\n\n\n4\nAdelie\nTorgersen\n36.7\n19.3\n193.0\n3450.0\nFemale"
+    "objectID": "projects.html#utsc-datathon-2025",
+    "href": "projects.html#utsc-datathon-2025",
+    "title": "Projects",
+    "section": "UTSC Datathon 2025",
+    "text": "UTSC Datathon 2025\n3rd place · Python · Machine learning\nMy team placed third among 48+ teams in a competition with more than 180 participants. Across three datasets totaling over seven million records, I explored the data, engineered features and tuned classification models.\nI compared logistic regression, random forests, XGBoost, support vector machines and convolutional neural networks. Average accuracy across the three datasets exceeded 83%."
   },
   {
-    "objectID": "posts/python_penguins_cs/index.html#data-cleaning-remove-nas",
-    "href": "posts/python_penguins_cs/index.html#data-cleaning-remove-nas",
-    "title": "Identify a Penguin by Its Bill Length (Python)",
-    "section": "Data Cleaning (Remove NAs)",
-    "text": "Data Cleaning (Remove NAs)\n\nclean_penguins = penguins.dropna()\n\nclean_penguins.head()\n\n\n\n\n\n\n\n\nspecies\nisland\nbill_length_mm\nbill_depth_mm\nflipper_length_mm\nbody_mass_g\nsex\n\n\n\n\n0\nAdelie\nTorgersen\n39.1\n18.7\n181.0\n3750.0\nMale\n\n\n1\nAdelie\nTorgersen\n39.5\n17.4\n186.0\n3800.0\nFemale\n\n\n2\nAdelie\nTorgersen\n40.3\n18.0\n195.0\n3250.0\nFemale\n\n\n4\nAdelie\nTorgersen\n36.7\n19.3\n193.0\n3450.0\nFemale\n\n\n5\nAdelie\nTorgersen\n39.3\n20.6\n190.0\n3650.0\nMale\n\n\n\n\n\n\n\n\nprint(\"Original number of rows:\", len(penguins))\nprint(\"Number of rows after removing NAs:\", len(clean_penguins))\n\nOriginal number of rows: 344\nNumber of rows after removing NAs: 333"
+    "objectID": "projects.html#classifying-cats-and-dogs",
+    "href": "projects.html#classifying-cats-and-dogs",
+    "title": "Projects",
+    "section": "Classifying cats and dogs",
+    "text": "Classifying cats and dogs\nComputer vision · Python · TensorFlow\nI compared custom convolutional networks with ResNet and VGG16 to distinguish cats from dogs. I used training and validation curves to check for overfitting and confusion matrices to see which animals the models misclassified.\nFor the final VGG16 model, I used transfer learning with 20,000 training images and 5,000 validation images. My notebook reports 99.5% accuracy for this model.\nView project on GitHub"
   },
   {
-    "objectID": "posts/python_penguins_cs/index.html#graphs",
-    "href": "posts/python_penguins_cs/index.html#graphs",
-    "title": "Identify a Penguin by Its Bill Length (Python)",
-    "section": "Graphs",
-    "text": "Graphs\n\nIs There a Difference in Bill Length Among Penguin Species?\n\nsns.boxplot(\n    data=clean_penguins,\n    x=\"species\",\n    y=\"bill_length_mm\",\n    hue=\"species\"\n)\n\nplt.xlabel(\"Species\")\nplt.ylabel(\"Bill Length (mm)\")\nplt.title(\"Bill Length by Penguin Species\")\nplt.show()\n\n\n\n\n\n\n\nFigure 1: Distribution of bill length across penguin species.\n\n\n\n\n\n\nFrom the boxplot above, Adelie penguins generally have shorter bills than Chinstrap and Gentoo penguins. However, the bill lengths of Chinstrap and Gentoo penguins overlap considerably, making them more difficult to distinguish using bill length alone.\n\n\n\nIs There a Difference in Bill Length Between Sexes?\n\nsns.catplot(\n    data=clean_penguins,\n    x=\"sex\",\n    y=\"bill_length_mm\",\n    hue=\"sex\",\n    col=\"species\",\n    kind=\"box\"\n)\n\nplt.show()\n\n\n\n\n\n\n\nFigure 2: Distribution of bill length by sex across penguin species.\n\n\n\n\n\n\nAcross all three penguin species, males generally have longer bills than females. This suggests that sex may also be an important factor when using bill length to distinguish penguins.\n\n\n\nIs There a Relationship Between Bill Length and Body Mass?\n\nsns.lmplot(\n    data=clean_penguins,\n    x=\"body_mass_g\",\n    y=\"bill_length_mm\",\n    hue=\"species\"\n)\n\nplt.xlabel(\"Body Mass (g)\")\nplt.ylabel(\"Bill Length (mm)\")\nplt.show()\n\n\n\n\n\n\n\nFigure 3: Relationship between bill length and body mass across penguin species.\n\n\n\n\n\n\nFor all three species, the fitted lines suggest a positive association between body mass and bill length: penguins with greater body mass tend to have longer bills. An interesting observation is that Chinstrap penguins tend to have relatively long bills despite having lower body mass than Gentoo penguins. Gentoo penguins generally have greater body mass, suggesting that body mass may provide additional information for distinguishing Gentoo from Chinstrap penguins."
-  },
-  {
-    "objectID": "posts/python_penguins_cs/index.html#conclusion",
-    "href": "posts/python_penguins_cs/index.html#conclusion",
-    "title": "Identify a Penguin by Its Bill Length (Python)",
-    "section": "Conclusion",
-    "text": "Conclusion\n\nThe analysis suggests that bill length is useful for distinguishing Adelie penguins from Chinstrap and Gentoo penguins, as Adelie penguins generally have shorter bills. However, bill length alone is less effective for distinguishing between Chinstrap and Gentoo penguins because their bill-length distributions overlap. Body mass provides additional information, as Gentoo penguins tend to have substantially greater body mass than Chinstrap penguins. Therefore, using multiple characteristics, such as bill length and body mass, may be more effective for distinguishing among the three penguin species."
+    "objectID": "projects.html#can-bill-length-tell-penguin-species-apart",
+    "href": "projects.html#can-bill-length-tell-penguin-species-apart",
+    "title": "Projects",
+    "section": "Can bill length tell penguin species apart?",
+    "text": "Can bill length tell penguin species apart?\nExploratory data analysis · Python & R\nI used the Palmer Penguins dataset to compare Adélie, Chinstrap and Gentoo penguins. I repeated the analysis in Python and R, removing incomplete records and plotting how bill length varies by species, sex and body mass.\nAdélie penguins generally had shorter bills. Chinstrap and Gentoo bill lengths overlapped, so I looked at body mass. Gentoo penguins tended to be heavier even when their bill lengths were similar to those of Chinstrap penguins.\nPython analysis R analysis\n\n\n\nBill length and body mass by species.\n\n\nView source code on GitHub"
   },
   {
     "objectID": "about.html",
     "href": "about.html",
-    "title": "About ME!!",
+    "title": "About Me",
     "section": "",
-    "text": "I spent the first 13 years of my life in Taiwan before moving to Vancouver after elementary school. I attended high school near UBC and later moved to Toronto to study Statistics at the University of Toronto Scarborough."
+    "text": "I grew up in Taiwan and moved to Vancouver when I was 13. After high school, I headed east to study statistics at the University of Toronto Scarborough. I’m back in Vancouver now, studying how computers process language."
   },
   {
-    "objectID": "about.html#my-background",
-    "href": "about.html#my-background",
-    "title": "About ME!!",
-    "section": "",
-    "text": "I spent the first 13 years of my life in Taiwan before moving to Vancouver after elementary school. I attended high school near UBC and later moved to Toronto to study Statistics at the University of Toronto Scarborough."
+    "objectID": "about.html#why-computational-linguistics",
+    "href": "about.html#why-computational-linguistics",
+    "title": "About Me",
+    "section": "Why computational linguistics?",
+    "text": "Why computational linguistics?\nAt Celestica, I could use SQL to count records and Power BI to track trends. But one column held free-text comments, and I kept coming back to a question. How could I teach a model to recognize when two people described the same thing in different words?\nThat question got me interested in natural language processing. It also led me to UBC’s Master of Data Science program in computational linguistics."
   },
   {
-    "objectID": "about.html#work-experience",
-    "href": "about.html#work-experience",
-    "title": "About ME!!",
-    "section": "Work Experience",
-    "text": "Work Experience\nI completed two internships during my undergraduate studies, working at the Ontario Ministry of Education and Celestica.\nAt the Ministry of Education, I worked as an IT QA Assistant, where I helped clean data and create weekly dashboards using Excel.\nAt Celestica, I worked as a Data Analyst, using SQL, Python, Power BI, and Excel to analyze data and create monthly dashboards. I also had opportunities to present my findings to stakeholders, which helped me learn how to communicate data-driven insights to different audiences."
+    "objectID": "about.html#experience",
+    "href": "about.html#experience",
+    "title": "About Me",
+    "section": "Experience",
+    "text": "Experience\n\nSteer AI\nProduct System Engineer · Dec 2025 – Mar 2026\nI built Gmail and Outlook integrations. One problem I worked on was what happens when someone needs to sign in again halfway through sending an email. I used OAuth to handle reauthorization and built a recovery workflow that preserved the draft and resumed delivery.\n\n\nCelestica\nData Analyst Intern · May 2023 – Aug 2024\nI managed more than 60,000 records using SQL on Azure and built Power BI dashboards for over 30 managers around the world. Automating recurring reports with Python and Excel VBA cut manual processing time by 70%.\n\n\nOntario Ministry of Education\nIT QA Assistant Intern · Sep 2021 – Apr 2022\nI built a SharePoint vacation calendar and automated approvals with Power Automate for a department of more than 30 people. I also created Excel reports that helped stakeholders track project progress."
   },
   {
-    "objectID": "about.html#why-data-science",
-    "href": "about.html#why-data-science",
-    "title": "About ME!!",
-    "section": "Why Data Science?",
-    "text": "Why Data Science?\nDuring my undergraduate studies at the University of Toronto, I studied statistical machine learning and data science and discovered that I really enjoyed finding insights and making predictions from data.\nI also became interested in applying Natural Language Processing (NLP) to real-world problems. During my internship at Celestica, for example, I worked with a free-text column containing comments. Because the data was unstructured, extracting useful information from it for feature engineering was challenging. This experience made me interested in how NLP could be used to transform unstructured text into meaningful features and insights.\nThis interest ultimately led me to pursue the Master of Data Science in Computational Linguistics (MDS-CL) at UBC, where I hope to strengthen my data science and NLP skills as I work toward becoming a Data Scientist."
+    "objectID": "about.html#education",
+    "href": "about.html#education",
+    "title": "About Me",
+    "section": "Education",
+    "text": "Education\n\nSep 2026 – Jun 2027 (expected)\nUniversity of British Columbia\nMaster of Data Science in Computational Linguistics\nSep 2018 – Jun 2025\nUniversity of Toronto Scarborough\nHonours Bachelor of Science in Statistical Machine Learning and Data Science\n\nAt U of T, I competed in the UTSC Datathon and trained image classifiers to tell cats from dogs. Explore both projects."
   },
   {
-    "objectID": "about.html#outside-of-data-science",
-    "href": "about.html#outside-of-data-science",
-    "title": "About ME!!",
-    "section": "Outside of Data Science",
-    "text": "Outside of Data Science\nOutside of data science, I enjoy watching the Toronto Blue Jays and Formula 1. I also enjoy playing golf in my free time."
+    "objectID": "about.html#outside-of-work",
+    "href": "about.html#outside-of-work",
+    "title": "About Me",
+    "section": "Outside of work",
+    "text": "Outside of work\nI’m a huge baseball fan. I may be back in Vancouver, but my team is still the Toronto Blue Jays. I also follow Formula 1.\nI love exploring Vancouver with friends, whether we’re checking out a new neighbourhood or heading out for a hike. I’m always up for a game of badminton or pickleball, and I trade my golf clubs for a snowboard when winter rolls around."
+  },
+  {
+    "objectID": "index.html#featured-projects",
+    "href": "index.html#featured-projects",
+    "title": "Hi, I’m Jason.",
+    "section": "Featured projects",
+    "text": "Featured projects\n\n\nComputational linguistics\n\nNative language identification\nOur team tested how well punctuation and sentence patterns in English posts predicted a writer’s first language.\n\n\n\nMachine learning\n\nUTSC Datathon 2025\nMy team placed third among 48+ teams. We built classifiers for three datasets totalling over seven million records.\n\n\n\nComputer vision\n\nClassifying cats and dogs\nI compared custom neural networks with ResNet and VGG16 to see how transfer learning affected image classification.\n\n\n\nView all projects"
   }
 ]

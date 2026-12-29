@@ -1,27 +1,57 @@
 ---
-title: "About ME!!"
+title: About Me
 ---
 
-## My Background
+I grew up in Taiwan and moved to Vancouver when I was 13. After high school, I headed east to study statistics at the University of Toronto Scarborough. I’m back in Vancouver now, studying how computers process language.
 
-I spent the first 13 years of my life in Taiwan before moving to Vancouver after elementary school. I attended high school near UBC and later moved to Toronto to study Statistics at the University of Toronto Scarborough.
+## Why computational linguistics?
 
-## Work Experience
+At Celestica, I could use SQL to count records and Power BI to track trends. But one column held free-text comments, and I kept coming back to a question. How could I teach a model to recognize when two people described the same thing in different words?
 
-I completed two internships during my undergraduate studies, working at the Ontario Ministry of Education and Celestica.
+That question got me interested in natural language processing. It also led me to UBC’s Master of Data Science program in computational linguistics.
 
-At the Ministry of Education, I worked as an IT QA Assistant, where I helped clean data and create weekly dashboards using Excel.
+## Experience
 
-At Celestica, I worked as a Data Analyst, using SQL, Python, Power BI, and Excel to analyze data and create monthly dashboards. I also had opportunities to present my findings to stakeholders, which helped me learn how to communicate data-driven insights to different audiences.
+::: {.feature .role}
+### Steer AI
 
-## Why Data Science?
+**Product System Engineer** · Dec 2025 – Mar 2026
 
-During my undergraduate studies at the University of Toronto, I studied statistical machine learning and data science and discovered that I really enjoyed finding insights and making predictions from data.
+I built Gmail and Outlook integrations. One problem I worked on was what happens when someone needs to sign in again halfway through sending an email. I used OAuth to handle reauthorization and built a recovery workflow that preserved the draft and resumed delivery.
+:::
 
-I also became interested in applying Natural Language Processing (NLP) to real-world problems. During my internship at Celestica, for example, I worked with a free-text column containing comments. Because the data was unstructured, extracting useful information from it for feature engineering was challenging. This experience made me interested in how NLP could be used to transform unstructured text into meaningful features and insights.
+::: {.feature .role}
+### Celestica
 
-This interest ultimately led me to pursue the Master of Data Science in Computational Linguistics (MDS-CL) at UBC, where I hope to strengthen my data science and NLP skills as I work toward becoming a Data Scientist.
+**Data Analyst Intern** · May 2023 – Aug 2024
 
-## Outside of Data Science
+I managed more than 60,000 records using SQL on Azure and built Power BI dashboards for over 30 managers around the world. Automating recurring reports with Python and Excel VBA cut manual processing time by **70%**.
+:::
 
-Outside of data science, I enjoy watching the Toronto Blue Jays and Formula 1. I also enjoy playing golf in my free time.
+::: {.feature .role}
+### Ontario Ministry of Education
+
+**IT QA Assistant Intern** · Sep 2021 – Apr 2022
+
+I built a SharePoint vacation calendar and automated approvals with Power Automate for a department of more than 30 people. I also created Excel reports that helped stakeholders track project progress.
+:::
+
+## Education
+
+::: {.education}
+[Sep 2026 – Jun 2027 (expected)]{.eyebrow}\
+**University of British Columbia**\
+Master of Data Science in Computational Linguistics
+
+[Sep 2018 – Jun 2025]{.eyebrow}\
+**University of Toronto Scarborough**\
+Honours Bachelor of Science in Statistical Machine Learning and Data Science
+:::
+
+At U of T, I competed in the UTSC Datathon and trained image classifiers to tell cats from dogs. [Explore both projects](projects.qmd).
+
+## Outside of work
+
+I’m a huge baseball fan. I may be back in Vancouver, but my team is still the Toronto Blue Jays. I also follow Formula 1.
+
+I love exploring Vancouver with friends, whether we’re checking out a new neighbourhood or heading out for a hike. I’m always up for a game of badminton or pickleball, and I trade my golf clubs for a snowboard when winter rolls around.

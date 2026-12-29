@@ -1,0 +1,50 @@
+---
+title: Projects
+toc: false
+---
+
+## Native language identification from English writing {#native-language-identification}
+
+[UBC COLX 521 · Python · Beautiful Soup · spaCy · scikit-learn]{.eyebrow}
+
+Could patterns in English writing help us predict a writer’s first language? For our Corpus Linguistics group project, we extracted English posts from HTML and compared three classifiers using patterns in punctuation spacing, sentence structure and parts of speech.
+
+**What we found.** In our four-language experiment, logistic regression with punctuation and sentence features correctly classified **49 of 80 development posts (61.25%)**. Adding part-of-speech features reduced that to 43 of 80 (53.75%). We used these results to compare models, so the scores describe performance on the development set.
+
+[Read about the experiment in my Block 3 recap](posts/block-1/index.qmd#corpus-project)
+
+[View project on UBC GitHub](https://github.ubc.ca/houkueis/COLX_521_GP_Jason_Sicong_Min){.btn .btn-primary target="_blank" rel="noopener"}
+
+*UBC sign-in may be required.*
+
+## UTSC Datathon 2025
+
+[3rd place · Python · Machine learning]{.eyebrow}
+
+My team placed **third among 48+ teams** in a competition with more than 180 participants. Across three datasets totaling over seven million records, I explored the data, engineered features and tuned classification models.
+
+I compared logistic regression, random forests, XGBoost, support vector machines and convolutional neural networks. Average accuracy across the three datasets exceeded 83%.
+
+## Classifying cats and dogs
+
+[Computer vision · Python · TensorFlow]{.eyebrow}
+
+I compared custom convolutional networks with ResNet and VGG16 to distinguish cats from dogs. I used training and validation curves to check for overfitting and confusion matrices to see which animals the models misclassified.
+
+For the final VGG16 model, I used transfer learning with 20,000 training images and 5,000 validation images. My notebook reports **99.5% accuracy** for this model.
+
+[View project on GitHub](https://github.com/JasonHouHou/Cats-and-Dogs-Classification){.btn .btn-primary target="_blank" rel="noopener"}
+
+## Can bill length tell penguin species apart?
+
+[Exploratory data analysis · Python & R]{.eyebrow}
+
+I used the [Palmer Penguins dataset](https://allisonhorst.github.io/palmerpenguins/) to compare Adélie, Chinstrap and Gentoo penguins. I repeated the analysis in Python and R, removing incomplete records and plotting how bill length varies by species, sex and body mass.
+
+Adélie penguins generally had shorter bills. Chinstrap and Gentoo bill lengths overlapped, so I looked at body mass. Gentoo penguins tended to be heavier even when their bill lengths were similar to those of Chinstrap penguins.
+
+[Python analysis](posts/python_penguins_cs/index.qmd){.btn .btn-primary} [R analysis](posts/r_penguins_cs/index.qmd){.btn .btn-outline-primary}
+
+![Bill length and body mass by species.](images/penguins.png){fig-alt="Scatterplot showing Gentoo penguins clustered at higher body masses than Chinstrap penguins despite overlapping bill lengths."}
+
+[View source code on GitHub](https://github.com/JasonHouHou/JasonHouHou.github.io/tree/main/posts)

@@ -2,8 +2,7 @@
   {
     "listing": "/blog.html",
     "items": [
-      "/posts/r_penguins_cs/index.html",
-      "/posts/python_penguins_cs/index.html",
+      "/posts/block-1/index.html",
       "/posts/first-weeks/index.html"
     ]
   }

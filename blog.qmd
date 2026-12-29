@@ -1,7 +1,16 @@
 ---
-title: "Blog"
+title: Blog
+page-layout: full
+toc: false
+body-classes: blog-page
 listing:
-    contents: posts
-    sort: "date desc"
-
+  contents:
+    - "posts/*/index.qmd"
+    - "!posts/*_penguins_cs/**"
+  sort: "date desc"
+  template: blog.ejs
+  date-format: "MMM D, YYYY"
+  fields: [title, date, description, image, reading-time]
 ---
+
+Notes on campus life and studying computational linguistics at UBC.

@@ -40,11 +40,12 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-445b8638c3d06994fee0907d791121c4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-f5eec17e58e6f339b6a5cff72068140c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -77,7 +78,7 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="nav-fixed fullcontent quarto-light">
+<body class="nav-fixed quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -100,11 +101,37 @@ ul.task-list li input[type="checkbox"] {
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./about.html"> 
-<span class="menu-text">About MEE!</span></a>
+<span class="menu-text">About Me</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./projects.html"> 
+<span class="menu-text">Projects</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./blog.html"> 
 <span class="menu-text">Blog</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://www.linkedin.com/in/kuei-sheng-jason-hou/" rel="noopener" target="_blank"> <i class="bi bi-linkedin" role="img">
+</i> 
+<span class="menu-text">LinkedIn</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://github.com/JasonHouHou" rel="noopener" target="_blank"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text">GitHub</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./files/Jason_Hou_Resume.pdf" rel="noopener" target="_blank"> <i class="bi bi-file-earmark-pdf" role="img">
+</i> 
+<span class="menu-text">Resume</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="mailto:kueishenghou@gmail.com" rel="noopener" target="_blank"> <i class="bi bi-envelope" role="img">
+</i> 
+<span class="menu-text">Email</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -114,31 +141,68 @@ ul.task-list li input[type="checkbox"] {
     </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
     
 <!-- main -->
-<div class="quarto-about-jolla">
-  <img src="images/profile1.jpg" class="about-image
-  round " style="height: 15em; width: 15em;">
- <header id="title-block-header" class="quarto-title-block default">
-<div class="quarto-title">
-<h1 class="title">Jason Hou</h1>
-</div>
-<div class="quarto-title-meta">
-  </div>
-</header><main class="content" id="quarto-document-content">
-<p>Hi! My name is Jason, and I’m originally from Taiwan. I completed high school in Vancouver before moving to Toronto, where I studied Statistics at the University of Toronto Scarborough.</p>
-<p>I am currently pursuing the Master of Data Science in Computational Linguistics (MDS-CL) at the University of British Columbia. Through the program, I hope to strengthen my skills in data science, statistics, programming, and machine learning as I work toward my goal of becoming a Data Scientist.</p>
-<p>Outside of academics, I enjoy watching Toronto Blue Jays baseball and playing golf in my free time.</p>
+<main class="content column-page" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
 
 
-</main>  
+
+
+<div class="intro">
+<div>
+<p><span class="eyebrow">Data science &amp; computational linguistics</span></p>
+<section id="hi-im-jason." class="level1">
+<h1>Hi, I’m Jason.</h1>
+<p>I’m studying computational linguistics in UBC’s Master of Data Science program. I’m especially interested in how machine learning can help us make sense of free-text comments.</p>
+<p>I studied statistics at the University of Toronto Scarborough and built dashboards at Celestica and the Ontario Ministry of Education.</p>
+<p><a href="#featured-projects" class="btn btn-primary">View my work</a> <a href="./about.html" class="secondary">More about me</a></p>
+</section>
 </div>
- <!-- /main -->
+<p><img src="images/portrait.jpg" class="portrait img-fluid" alt="Portrait of Jason Hou"></p>
+</div>
+<section id="featured-projects" class="level2 home-work unlisted unanchored">
+<h2 class="home-work unlisted unanchored anchored" data-anchor-id="featured-projects">Featured projects</h2>
+<div class="work-grid">
+<div>
+<p><span class="eyebrow">Computational linguistics</span></p>
+<section id="native-language-identification" class="level3 unanchored">
+<h3 class="unanchored anchored" data-anchor-id="native-language-identification"><a href="./projects.html#native-language-identification">Native language identification</a></h3>
+<p>Our team tested how well punctuation and sentence patterns in English posts predicted a writer’s first language.</p>
+</section>
+</div>
+<div>
+<p><span class="eyebrow">Machine learning</span></p>
+<section id="utsc-datathon-2025" class="level3 unanchored">
+<h3 class="unanchored anchored" data-anchor-id="utsc-datathon-2025"><a href="./projects.html#utsc-datathon-2025">UTSC Datathon 2025</a></h3>
+<p>My team placed third among 48+ teams. We built classifiers for three datasets totalling over seven million records.</p>
+</section>
+</div>
+<div>
+<p><span class="eyebrow">Computer vision</span></p>
+<section id="classifying-cats-and-dogs" class="level3 unanchored">
+<h3 class="unanchored anchored" data-anchor-id="classifying-cats-and-dogs"><a href="./projects.html#classifying-cats-and-dogs">Classifying cats and dogs</a></h3>
+<p>I compared custom neural networks with ResNet and VGG16 to see how transfer learning affected image classification.</p>
+</section>
+</div>
+</div>
+<p><a href="./projects.html" class="btn btn-primary">View all projects</a></p>
+
+
+</section>
+
+</main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
         if (clz.startsWith('code-annotation-')) {                     
@@ -531,6 +595,19 @@ ul.task-list li input[type="checkbox"] {
   });
   </script>
 </div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Jason Hou</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
 
 
 

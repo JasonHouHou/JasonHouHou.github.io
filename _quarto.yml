@@ -1,6 +1,8 @@
 project:
   type: website
   output-dir: docs
+  resources:
+    - files/Jason_Hou_Resume.pdf
 
 website:
   title: "Jason Hou"
@@ -9,14 +11,38 @@ website:
       - href: index.qmd
         text: Home
       - href: about.qmd
-        text: About MEE!
+        text: About Me
+      - href: projects.qmd
       - href: blog.qmd
         text: Blog
 
+    right:
+      - icon: linkedin
+        text: LinkedIn
+        href: https://www.linkedin.com/in/kuei-sheng-jason-hou/
+        target: _blank
+        rel: noopener
+      - icon: github
+        text: GitHub
+        href: https://github.com/JasonHouHou
+        target: _blank
+        rel: noopener
+      - icon: file-earmark-pdf
+        text: Resume
+        href: files/Jason_Hou_Resume.pdf
+        target: _blank
+        rel: noopener
+      - icon: envelope
+        text: Email
+        href: "mailto:kueishenghou@gmail.com"
+        target: _blank
+        rel: noopener
+  page-footer: "Jason Hou"
 format:
   html:
     theme:
       - cosmo
       - brand
+    mainfont: system-ui
     css: styles.css
     toc: true
