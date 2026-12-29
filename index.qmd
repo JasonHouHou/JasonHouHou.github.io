@@ -15,16 +15,38 @@ I’m studying computational linguistics in UBC’s Master of Data Science progr
 
 I studied statistics at the University of Toronto Scarborough and built dashboards at Celestica and the Ontario Ministry of Education.
 
-[View my work](projects.qmd){.btn .btn-primary} [More about me](about.qmd){.secondary}
+[View my work](#featured-projects){.btn .btn-primary} [More about me](about.qmd){.secondary}
 :::
 
 ![](images/portrait.jpg){.portrait fig-alt="Portrait of Jason Hou"}
 ::::
 
-::: {.feature}
-[Featured project · Python & R]{.eyebrow}
+## Featured projects {#featured-projects .home-work .unlisted .unanchored}
 
-## [Can bill length tell penguin species apart?](projects.qmd)
+:::: {.work-grid}
+::: {}
+[Computational linguistics]{.eyebrow}
 
-I compared three species in the Palmer Penguins dataset and found where bill length falls short. Body mass offers another clue.
+### [Native language identification](projects.qmd#native-language-identification) {.unanchored}
+
+Our team tested how well punctuation and sentence patterns in English posts predicted a writer’s first language.
 :::
+
+::: {}
+[Machine learning]{.eyebrow}
+
+### [UTSC Datathon 2025](projects.qmd#utsc-datathon-2025) {.unanchored}
+
+My team placed third among 48+ teams. We built classifiers for three datasets totalling over seven million records.
+:::
+
+::: {}
+[Computer vision]{.eyebrow}
+
+### [Classifying cats and dogs](projects.qmd#classifying-cats-and-dogs) {.unanchored}
+
+I compared custom neural networks with ResNet and VGG16 to see how transfer learning affected image classification.
+:::
+::::
+
+[View all projects](projects.qmd){.btn .btn-primary}

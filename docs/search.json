@@ -236,5 +236,12 @@
     "title": "About Me",
     "section": "Outside of work",
     "text": "Outside of work\nI’m a huge baseball fan. I may be back in Vancouver, but my team is still the Toronto Blue Jays. I also follow Formula 1.\nI love exploring Vancouver with friends, whether we’re checking out a new neighbourhood or heading out for a hike. I’m always up for a game of badminton or pickleball, and I trade my golf clubs for a snowboard when winter rolls around."
+  },
+  {
+    "objectID": "index.html#featured-projects",
+    "href": "index.html#featured-projects",
+    "title": "Hi, I’m Jason.",
+    "section": "Featured projects",
+    "text": "Featured projects\n\n\nComputational linguistics\n\nNative language identification\nOur team tested how well punctuation and sentence patterns in English posts predicted a writer’s first language.\n\n\n\nMachine learning\n\nUTSC Datathon 2025\nMy team placed third among 48+ teams. We built classifiers for three datasets totalling over seven million records.\n\n\n\nComputer vision\n\nClassifying cats and dogs\nI compared custom neural networks with ResNet and VGG16 to see how transfer learning affected image classification.\n\n\n\nView all projects"
   }
 ]
