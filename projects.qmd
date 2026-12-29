@@ -15,6 +15,10 @@ Could patterns in English writing help us predict a writer’s first language? F
 
 [Read about the experiment in my Block 3 recap](posts/block-1/index.qmd#corpus-project)
 
+[View project on UBC GitHub](https://github.ubc.ca/houkueis/COLX_521_GP_Jason_Sicong_Min){.btn .btn-primary target="_blank" rel="noopener"}
+
+*UBC sign-in may be required.*
+
 ## UTSC Datathon 2025
 
 [3rd place · Python · Machine learning]{.eyebrow}

@@ -57,7 +57,7 @@ That’s the kind of thing I might normally clean up without thinking twice. For
 
 We trained a logistic regression model on 240 posts from four language groups. With all three groups of features, it got 43 of 80 development posts right. When we retrained it using just punctuation and sentence features, it got **six more posts right**. The same change hurt our nearest-neighbours model. I liked that we could ask exactly the same question about two models and get different answers.
 
-[See the project results and my role](../../projects.qmd#native-language-identification)
+[See the project results and my role](../../projects.qmd#native-language-identification) or [view the code on UBC GitHub](https://github.ubc.ca/houkueis/COLX_521_GP_Jason_Sicong_Min){target="_blank" rel="noopener"} (UBC sign-in may be required).
 
 ### Connecting the other courses
 
