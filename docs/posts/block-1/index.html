@@ -154,7 +154,11 @@ ul.task-list li input[type="checkbox"] {
   <ul>
   <li><a href="#block-1-getting-the-data-ready" id="toc-block-1-getting-the-data-ready" class="nav-link active" data-scroll-target="#block-1-getting-the-data-ready">Block 1 — Getting the data ready</a></li>
   <li><a href="#block-2-going-from-a-plot-to-a-prediction" id="toc-block-2-going-from-a-plot-to-a-prediction" class="nav-link" data-scroll-target="#block-2-going-from-a-plot-to-a-prediction">Block 2 — Going from a plot to a prediction</a></li>
-  <li><a href="#block-3-working-with-language" id="toc-block-3-working-with-language" class="nav-link" data-scroll-target="#block-3-working-with-language">Block 3 — Working with language</a></li>
+  <li><a href="#block-3-working-with-language" id="toc-block-3-working-with-language" class="nav-link" data-scroll-target="#block-3-working-with-language">Block 3 — Working with language</a>
+  <ul class="collapse">
+  <li><a href="#corpus-project" id="toc-corpus-project" class="nav-link" data-scroll-target="#corpus-project">What could a space before a comma tell us?</a></li>
+  <li><a href="#connecting-the-other-courses" id="toc-connecting-the-other-courses" class="nav-link" data-scroll-target="#connecting-the-other-courses">Connecting the other courses</a></li>
+  </ul></li>
   <li><a href="#what-im-taking-into-block-4" id="toc-what-im-taking-into-block-4" class="nav-link" data-scroll-target="#what-im-taking-into-block-4">What I’m taking into Block 4</a></li>
   </ul>
 </nav>
@@ -212,7 +216,8 @@ ul.task-list li input[type="checkbox"] {
 <section id="block-2-going-from-a-plot-to-a-prediction" class="level2">
 <h2 class="anchored" data-anchor-id="block-2-going-from-a-plot-to-a-prediction">Block 2 — Going from a plot to a prediction</h2>
 <p>In Block 2, we studied algorithms and data structures, visualization, statistical inference and supervised learning. The penguin example helped me connect the last three.</p>
-<p>I used <strong>seaborn</strong> and <strong>Matplotlib</strong> in Python and <strong>ggplot2</strong> in R to compare the species. Adélie penguins generally had shorter bills, but Chinstraps and Gentoos overlapped quite a bit. Adding body mass made the difference easier to see.</p>
+<p>In Block 2, we learned to visualize data in Python with <strong>Altair</strong>. One way to think about building a chart in Altair is to decide what each axis and colour should represent.</p>
+<p>Take the scatterplot from my earlier penguin analysis. Bill length alone helped me spot Adélies, which generally had shorter bills. Chinstraps and Gentoos were harder to tell apart. Plotting body mass on the horizontal axis and bill length on the vertical axis, with a different colour for each species, made the difference easier to see.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../../images/penguins.png" class="img-fluid figure-img" alt="Bill length plotted against body mass. Gentoo penguins cluster farther to the right than Chinstraps at similar bill lengths."></p>
@@ -230,7 +235,17 @@ ul.task-list li input[type="checkbox"] {
 <p>The Jays didn’t win.</p>
 </blockquote>
 <p>Depending on the tokenizer, “didn’t” might stay together or split into “did” and “n’t”. If I’m counting how often fans use negative expressions, that choice changes what I need to look for. A search for the token “not” alone would miss both versions.</p>
+<section id="corpus-project" class="level3">
+<h3 class="anchored" data-anchor-id="corpus-project">What could a space before a comma tell us?</h3>
+<p>For our <strong>COLX 521 group project</strong>, we tried to predict a writer’s first language from posts they’d written in English. One of the things we looked at was the difference between “Go, Jays!” and “Go , Jays!” Same words, one extra space.</p>
+<p>That’s the kind of thing I might normally clean up without thinking twice. For this project, we wanted to know whether spacing patterns across a post could help a classifier. We used <strong>Beautiful Soup</strong> to extract text from HTML, <strong>spaCy</strong> to identify parts of speech and <strong>scikit-learn</strong> to compare models.</p>
+<p>We trained a logistic regression model on 240 posts from four language groups. With all three groups of features, it got 43 of 80 development posts right. When we retrained it using just punctuation and sentence features, it got <strong>six more posts right</strong>. The same change hurt our nearest-neighbours model. I liked that we could ask exactly the same question about two models and get different answers.</p>
+<p><a href="../../projects.html#native-language-identification">See the project results and my role</a></p>
+</section>
+<section id="connecting-the-other-courses" class="level3">
+<h3 class="anchored" data-anchor-id="connecting-the-other-courses">Connecting the other courses</h3>
 <p>We also worked with <strong>SQL</strong> to query relational databases, studied multiple linear regression and learned how to compare models using cross-validation. I can see how I’d apply those ideas to the comments now. I’d use SQL to pull the relevant records, try different ways of representing the text and compare how well each approach works on held-out examples.</p>
+</section>
 </section>
 <section id="what-im-taking-into-block-4" class="level2">
 <h2 class="anchored" data-anchor-id="what-im-taking-into-block-4">What I’m taking into Block 4</h2>

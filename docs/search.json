@@ -4,7 +4,7 @@
     "href": "blog.html",
     "title": "Blog",
     "section": "",
-    "text": "Notes on campus life and studying computational linguistics at UBC.\n\n\n\n\n\n\n\n  \n\n    \n\n    \n      Dec 22, 2026 · 4 min read\n      My first three blocks in UBC’s MDS-CL program\n      From cleaning penguin data in Python and R to breaking sentences into tokens, here’s what we learned in our first 12 weeks at UBC.\n      Read post →\n    \n  \n\n\n\n  \n\n    \n\n    \n      Sep 10, 2026 · 1 min read\n      My First Week in MDS-CL at UBC\n      How I found three study buddies from Taiwan and what surprised me about the workload between lectures.\n      Read post →\n    \n  \n\n\nNo matching items"
+    "text": "Notes on campus life and studying computational linguistics at UBC.\n\n\n\n\n\n\n\n  \n\n    \n\n    \n      Dec 22, 2026 · 5 min read\n      My first three blocks in UBC’s MDS-CL program\n      From cleaning penguin data in Python and R to breaking sentences into tokens, here’s what we learned in our first 12 weeks at UBC.\n      Read post →\n    \n  \n\n\n\n  \n\n    \n\n    \n      Sep 10, 2026 · 1 min read\n      My First Week in MDS-CL at UBC\n      How I found three study buddies from Taiwan and what surprised me about the workload between lectures.\n      Read post →\n    \n  \n\n\nNo matching items"
   },
   {
     "objectID": "index.html",
@@ -140,39 +140,53 @@
     "text": "In my first week at UBC, I wrote about trying to fit all the readings, worksheets and labs into my schedule. Three blocks later, I’ve had a chance to look back at what we covered in those 12 weeks.\nI came into the program with a statistics background and some experience using Python and R. What brought me back to school was a question I’d been thinking about since my internship at Celestica. I’d worked with a database full of free-text comments. How could I turn those comments into something a model could use?\nIt took until Block 3 for us to get to our first computational linguistics course. Along the way, I found a good example of how much our choices about data matter in a dataset about penguins."
   },
   {
-    "objectID": "posts/block-1/index.html#two-languages-one-question",
-    "href": "posts/block-1/index.html#two-languages-one-question",
-    "title": "MDS-CL Block 1: What happened to 11 penguins?",
-    "section": "Two languages, one question",
-    "text": "Two languages, one question\nCould I tell which species a penguin belonged to just by measuring its bill?\nIn DSCI 511 (Programming for Data Science), we worked with Python data structures, loops and functions. We also looked at when to write our own code and when to reach for a library. For this analysis, I used pandas to work with the data and seaborn and Matplotlib to plot it.\nIn DSCI 523 (Programming for Data Manipulation), we used R to filter, group and reshape data. I used palmerpenguins to load the data and tidyr and ggplot2 from the tidyverse to clean and plot it.\nHere’s the step that took me from 344 rows to 333 in both languages.\nPython\nclean_penguins = penguins.dropna()\nR\nclean_penguins &lt;- penguins |&gt; drop_na()\nBoth lines remove a row if any value is missing. That means a penguin with a perfectly good bill measurement could get dropped just because its sex wasn’t recorded.\nFor my first question, I only needed species and bill length. So I went back to the Python dataset to check what would happen with a narrower filter.\nbills = penguins.dropna(subset=[\"species\", \"bill_length_mm\"])\nThat leaves 342 penguins. Only two were missing the information I needed. I could have kept nine more penguins in the bill length comparison. The chart below and the plots in my original write-ups still use the 333 complete records."
+    "objectID": "posts/block-1/index.html#block-1-getting-the-data-ready",
+    "href": "posts/block-1/index.html#block-1-getting-the-data-ready",
+    "title": "My first three blocks in UBC’s MDS-CL program",
+    "section": "Block 1 — Getting the data ready",
+    "text": "Block 1 — Getting the data ready\nWe spent the first four weeks programming in Python and R, working in the Unix shell and reviewing probability. I used Git to track changes and Quarto to put code, plots and explanations together on this site.\nI tried answering the same question in both languages. Could I tell which species a penguin belonged to from its bill length?\nIn Python, I used dropna() from pandas. In R, I used drop_na() from tidyr. Both took me from 344 penguins to 333. At first, I was happy the numbers matched.\nThen I looked at what I’d thrown out. Both commands dropped a penguin if any value was missing, even if I had its species and bill length. When I checked the data using just those two columns, I could keep 342 penguins. Nine of the 11 rows I’d dropped were useful after all.\nYou can see the original analysis in Python and R."
   },
   {
-    "objectID": "posts/block-1/index.html#what-can-a-bill-tell-us",
-    "href": "posts/block-1/index.html#what-can-a-bill-tell-us",
-    "title": "MDS-CL Block 1: What happened to 11 penguins?",
-    "section": "What can a bill tell us?",
-    "text": "What can a bill tell us?\nIn DSCI 551 (Descriptive Statistics and Probability for Data Science), we studied distributions and conditional probability. The easiest way for me to explain why that matters is to flip the question around.\n\nIf I know a penguin is an Adélie, how likely is it to have a short bill?\nIf I know a penguin has a short bill, how likely is it to be an Adélie?\n\nIn the first question, I’m only looking at Adélies. In the second, I’m looking at all the penguins with short bills. The answer now also depends on how common each species is in the sample.\nAdélies generally had shorter bills in my plots. Chinstraps and Gentoos were harder to tell apart, so I added body mass to the picture.\n\n\n\nGentoo penguins tended to weigh more than Chinstraps, even where their bill lengths overlapped.\n\n\nYou can compare the plots and code in my Python analysis and R analysis."
+    "objectID": "posts/block-1/index.html#block-2-going-from-a-plot-to-a-prediction",
+    "href": "posts/block-1/index.html#block-2-going-from-a-plot-to-a-prediction",
+    "title": "My first three blocks in UBC’s MDS-CL program",
+    "section": "Block 2 — Going from a plot to a prediction",
+    "text": "Block 2 — Going from a plot to a prediction\nIn Block 2, we studied algorithms and data structures, visualization, statistical inference and supervised learning. The penguin example helped me connect the last three.\nIn Block 2, we learned to visualize data in Python with Altair. One way to think about building a chart in Altair is to decide what each axis and colour should represent.\nTake the scatterplot from my earlier penguin analysis. Bill length alone helped me spot Adélies, which generally had shorter bills. Chinstraps and Gentoos were harder to tell apart. Plotting body mass on the horizontal axis and bill length on the vertical axis, with a different colour for each species, made the difference easier to see.\n\n\n\nIn my original analysis of 333 complete records, Gentoo penguins tended to weigh more than Chinstraps with similar bill lengths.\n\n\nLooking at the plot, I had two questions. How much might the pattern change if we sampled another group of penguins? And if someone gave me measurements for a penguin I’d never seen, could I predict its species?\nThe first question gets at statistical inference. The second is a classification problem. We learned about methods like k-nearest neighbours and decision trees, and why a model that gets the training examples right can still struggle with new ones."
   },
   {
-    "objectID": "posts/block-1/index.html#how-i-put-it-all-together",
-    "href": "posts/block-1/index.html#how-i-put-it-all-together",
-    "title": "MDS-CL Block 1: What happened to 11 penguins?",
-    "section": "How I put it all together",
-    "text": "How I put it all together\nDSCI 521 (Computing Platforms for Data Science) covered the Unix shell, version control and writing documents that combine code with explanations. This website is probably the easiest way to show how I’ve been using those skills.\nI use Git to track changes and Quarto to keep the code, charts and write-up together. From the terminal, I can run quarto preview to see how a post looks before sharing it. The project also has a uv.lock file for Python and an renv.lock file for R so I can recreate the environments behind the analyses.\nComing into Block 1, I’d already used Python and R during my statistics degree. I expected to spend a lot of time comparing the syntax. What stuck with me was how easy it was to make the same decision twice without questioning it. Next time I see the row count drop, I’m going to ask which observations I lost and whether I needed to lose them."
+    "objectID": "posts/block-1/index.html#block-3-working-with-language",
+    "href": "posts/block-1/index.html#block-3-working-with-language",
+    "title": "My first three blocks in UBC’s MDS-CL program",
+    "section": "Block 3 — Working with language",
+    "text": "Block 3 — Working with language\nOur first computational linguistics course, Corpus Linguistics, brought me back to those comments at Celestica. We learned about tokenization, or how to split text into the units a model works with.\nAs a Blue Jays fan, I like this example.\n\nThe Jays didn’t win.\n\nDepending on the tokenizer, “didn’t” might stay together or split into “did” and “n’t”. If I’m counting how often fans use negative expressions, that choice changes what I need to look for. A search for the token “not” alone would miss both versions.\n\nWhat could a space before a comma tell us?\nFor our COLX 521 group project, we tried to predict a writer’s first language from posts they’d written in English. One of the things we looked at was the difference between “Go, Jays!” and “Go , Jays!” Same words, one extra space.\nThat’s the kind of thing I might normally clean up without thinking twice. For this project, we wanted to know whether spacing patterns across a post could help a classifier. We used Beautiful Soup to extract text from HTML, spaCy to identify parts of speech and scikit-learn to compare models.\nWe trained a logistic regression model on 240 posts from four language groups. With all three groups of features, it got 43 of 80 development posts right. When we retrained it using just punctuation and sentence features, it got six more posts right. The same change hurt our nearest-neighbours model. I liked that we could ask exactly the same question about two models and get different answers.\nSee the project results and my role\n\n\nConnecting the other courses\nWe also worked with SQL to query relational databases, studied multiple linear regression and learned how to compare models using cross-validation. I can see how I’d apply those ideas to the comments now. I’d use SQL to pull the relevant records, try different ways of representing the text and compare how well each approach works on held-out examples."
+  },
+  {
+    "objectID": "posts/block-1/index.html#what-im-taking-into-block-4",
+    "href": "posts/block-1/index.html#what-im-taking-into-block-4",
+    "title": "My first three blocks in UBC’s MDS-CL program",
+    "section": "What I’m taking into Block 4",
+    "text": "What I’m taking into Block 4\nI’d already written plenty of code to clean data before coming to UBC. What I’m paying more attention to now is what disappears along the way. With the penguins, it was nine usable observations. With a sentence about the Jays, it could be the difference between a win and a loss.\nExplore the courses in UBC’s MDS-CL curriculum"
   },
   {
     "objectID": "projects.html",
     "href": "projects.html",
     "title": "Projects",
     "section": "",
-    "text": "3rd place · Python · Machine learning\nMy team placed third among 48+ teams in a competition with more than 180 participants. Across three datasets totaling over seven million records, I explored the data, engineered features and tuned classification models.\nI compared logistic regression, random forests, XGBoost, support vector machines and convolutional neural networks. Average accuracy across the three datasets exceeded 83%."
+    "text": "UBC COLX 521 · Python · Beautiful Soup · spaCy · scikit-learn\nCould patterns in English writing help us predict a writer’s first language? For our Corpus Linguistics group project, we extracted English posts from HTML and compared three classifiers using patterns in punctuation spacing, sentence structure and parts of speech.\nMy contribution. I compared confusion matrices to see which language groups the models mixed up. When we added two groups with missing labels, I reviewed the posts for evidence to check our proposed labels and verified that each source file appeared only once within each data split.\nWhat we found. In our four-language experiment, logistic regression with punctuation and sentence features correctly classified 49 of 80 development posts (61.25%). Adding part-of-speech features reduced that to 43 of 80 (53.75%). We used these results to compare models, so the scores describe performance on the development set.\nRead about the experiment in my Block 3 recap"
+  },
+  {
+    "objectID": "projects.html#native-language-identification",
+    "href": "projects.html#native-language-identification",
+    "title": "Projects",
+    "section": "",
+    "text": "UBC COLX 521 · Python · Beautiful Soup · spaCy · scikit-learn\nCould patterns in English writing help us predict a writer’s first language? For our Corpus Linguistics group project, we extracted English posts from HTML and compared three classifiers using patterns in punctuation spacing, sentence structure and parts of speech.\nMy contribution. I compared confusion matrices to see which language groups the models mixed up. When we added two groups with missing labels, I reviewed the posts for evidence to check our proposed labels and verified that each source file appeared only once within each data split.\nWhat we found. In our four-language experiment, logistic regression with punctuation and sentence features correctly classified 49 of 80 development posts (61.25%). Adding part-of-speech features reduced that to 43 of 80 (53.75%). We used these results to compare models, so the scores describe performance on the development set.\nRead about the experiment in my Block 3 recap"
   },
   {
     "objectID": "projects.html#utsc-datathon-2025",
     "href": "projects.html#utsc-datathon-2025",
     "title": "Projects",
-    "section": "",
-    "text": "3rd place · Python · Machine learning\nMy team placed third among 48+ teams in a competition with more than 180 participants. Across three datasets totaling over seven million records, I explored the data, engineered features and tuned classification models.\nI compared logistic regression, random forests, XGBoost, support vector machines and convolutional neural networks. Average accuracy across the three datasets exceeded 83%."
+    "section": "UTSC Datathon 2025",
+    "text": "UTSC Datathon 2025\n3rd place · Python · Machine learning\nMy team placed third among 48+ teams in a competition with more than 180 participants. Across three datasets totaling over seven million records, I explored the data, engineered features and tuned classification models.\nI compared logistic regression, random forests, XGBoost, support vector machines and convolutional neural networks. Average accuracy across the three datasets exceeded 83%."
   },
   {
     "objectID": "projects.html#classifying-cats-and-dogs",
@@ -222,33 +236,5 @@
     "title": "About Me",
     "section": "Outside of work",
     "text": "Outside of work\nI’m a huge baseball fan. I may be back in Vancouver, but my team is still the Toronto Blue Jays. I also follow Formula 1.\nI love exploring Vancouver with friends, whether we’re checking out a new neighbourhood or heading out for a hike. I’m always up for a game of badminton or pickleball, and I trade my golf clubs for a snowboard when winter rolls around."
-  },
-  {
-    "objectID": "posts/block-1/index.html#block-1-getting-the-data-ready",
-    "href": "posts/block-1/index.html#block-1-getting-the-data-ready",
-    "title": "My first three blocks in UBC’s MDS-CL program",
-    "section": "Block 1 — Getting the data ready",
-    "text": "Block 1 — Getting the data ready\nWe spent the first four weeks programming in Python and R, working in the Unix shell and reviewing probability. I used Git to track changes and Quarto to put code, plots and explanations together on this site.\nI tried answering the same question in both languages. Could I tell which species a penguin belonged to from its bill length?\nIn Python, I used dropna() from pandas. In R, I used drop_na() from tidyr. Both took me from 344 penguins to 333. At first, I was happy the numbers matched.\nThen I looked at what I’d thrown out. Both commands dropped a penguin if any value was missing, even if I had its species and bill length. When I checked the data using just those two columns, I could keep 342 penguins. Nine of the 11 rows I’d dropped were useful after all.\nYou can see the original analysis in Python and R."
-  },
-  {
-    "objectID": "posts/block-1/index.html#block-2-going-from-a-plot-to-a-prediction",
-    "href": "posts/block-1/index.html#block-2-going-from-a-plot-to-a-prediction",
-    "title": "My first three blocks in UBC’s MDS-CL program",
-    "section": "Block 2 — Going from a plot to a prediction",
-    "text": "Block 2 — Going from a plot to a prediction\nIn Block 2, we studied algorithms and data structures, visualization, statistical inference and supervised learning. The penguin example helped me connect the last three.\nI used seaborn and Matplotlib in Python and ggplot2 in R to compare the species. Adélie penguins generally had shorter bills, but Chinstraps and Gentoos overlapped quite a bit. Adding body mass made the difference easier to see.\n\n\n\nIn my original analysis of 333 complete records, Gentoo penguins tended to weigh more than Chinstraps with similar bill lengths.\n\n\nLooking at the plot, I had two questions. How much might the pattern change if we sampled another group of penguins? And if someone gave me measurements for a penguin I’d never seen, could I predict its species?\nThe first question gets at statistical inference. The second is a classification problem. We learned about methods like k-nearest neighbours and decision trees, and why a model that gets the training examples right can still struggle with new ones."
-  },
-  {
-    "objectID": "posts/block-1/index.html#block-3-working-with-language",
-    "href": "posts/block-1/index.html#block-3-working-with-language",
-    "title": "My first three blocks in UBC’s MDS-CL program",
-    "section": "Block 3 — Working with language",
-    "text": "Block 3 — Working with language\nOur first computational linguistics course, Corpus Linguistics, brought me back to those comments at Celestica. We learned about tokenization, or how to split text into the units a model works with.\nAs a Blue Jays fan, I like this example.\n\nThe Jays didn’t win.\n\nDepending on the tokenizer, “didn’t” might stay together or split into “did” and “n’t”. If I’m counting how often fans use negative expressions, that choice changes what I need to look for. A search for the token “not” alone would miss both versions.\nWe also worked with SQL to query relational databases, studied multiple linear regression and learned how to compare models using cross-validation. I can see how I’d apply those ideas to the comments now. I’d use SQL to pull the relevant records, try different ways of representing the text and compare how well each approach works on held-out examples."
-  },
-  {
-    "objectID": "posts/block-1/index.html#what-im-taking-into-block-4",
-    "href": "posts/block-1/index.html#what-im-taking-into-block-4",
-    "title": "My first three blocks in UBC’s MDS-CL program",
-    "section": "What I’m taking into Block 4",
-    "text": "What I’m taking into Block 4\nI’d already written plenty of code to clean data before coming to UBC. What I’m paying more attention to now is what disappears along the way. With the penguins, it was nine usable observations. With a sentence about the Jays, it could be the difference between a win and a loss.\nExplore the courses in UBC’s MDS-CL curriculum"
   }
 ]

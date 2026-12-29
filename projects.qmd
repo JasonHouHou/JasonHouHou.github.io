@@ -3,6 +3,18 @@ title: Projects
 toc: false
 ---
 
+## Native language identification from English writing {#native-language-identification}
+
+[UBC COLX 521 · Python · Beautiful Soup · spaCy · scikit-learn]{.eyebrow}
+
+Could patterns in English writing help us predict a writer’s first language? For our Corpus Linguistics group project, we extracted English posts from HTML and compared three classifiers using patterns in punctuation spacing, sentence structure and parts of speech.
+
+**My contribution.** I compared confusion matrices to see which language groups the models mixed up. When we added two groups with missing labels, I reviewed the posts for evidence to check our proposed labels and verified that each source file appeared only once within each data split.
+
+**What we found.** In our four-language experiment, logistic regression with punctuation and sentence features correctly classified **49 of 80 development posts (61.25%)**. Adding part-of-speech features reduced that to 43 of 80 (53.75%). We used these results to compare models, so the scores describe performance on the development set.
+
+[Read about the experiment in my Block 3 recap](posts/block-1/index.qmd#corpus-project)
+
 ## UTSC Datathon 2025
 
 [3rd place · Python · Machine learning]{.eyebrow}

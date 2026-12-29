@@ -29,7 +29,9 @@ You can see the original analysis in [Python](../python_penguins_cs/index.qmd) a
 
 In Block 2, we studied algorithms and data structures, visualization, statistical inference and supervised learning. The penguin example helped me connect the last three.
 
-I used **seaborn** and **Matplotlib** in Python and **ggplot2** in R to compare the species. Adélie penguins generally had shorter bills, but Chinstraps and Gentoos overlapped quite a bit. Adding body mass made the difference easier to see.
+In Block 2, we learned to visualize data in Python with **Altair**. One way to think about building a chart in Altair is to decide what each axis and colour should represent.
+
+Take the scatterplot from my earlier penguin analysis. Bill length alone helped me spot Adélies, which generally had shorter bills. Chinstraps and Gentoos were harder to tell apart. Plotting body mass on the horizontal axis and bill length on the vertical axis, with a different colour for each species, made the difference easier to see.
 
 ![In my original analysis of 333 complete records, Gentoo penguins tended to weigh more than Chinstraps with similar bill lengths.](../../images/penguins.png){fig-alt="Bill length plotted against body mass. Gentoo penguins cluster farther to the right than Chinstraps at similar bill lengths."}
 
@@ -46,6 +48,18 @@ As a Blue Jays fan, I like this example.
 > The Jays didn’t win.
 
 Depending on the tokenizer, “didn’t” might stay together or split into “did” and “n’t”. If I’m counting how often fans use negative expressions, that choice changes what I need to look for. A search for the token “not” alone would miss both versions.
+
+### What could a space before a comma tell us? {#corpus-project}
+
+For our **COLX 521 group project**, we tried to predict a writer’s first language from posts they’d written in English. One of the things we looked at was the difference between “Go, Jays!” and “Go , Jays!” Same words, one extra space.
+
+That’s the kind of thing I might normally clean up without thinking twice. For this project, we wanted to know whether spacing patterns across a post could help a classifier. We used **Beautiful Soup** to extract text from HTML, **spaCy** to identify parts of speech and **scikit-learn** to compare models.
+
+We trained a logistic regression model on 240 posts from four language groups. With all three groups of features, it got 43 of 80 development posts right. When we retrained it using just punctuation and sentence features, it got **six more posts right**. The same change hurt our nearest-neighbours model. I liked that we could ask exactly the same question about two models and get different answers.
+
+[See the project results and my role](../../projects.qmd#native-language-identification)
+
+### Connecting the other courses
 
 We also worked with **SQL** to query relational databases, studied multiple linear regression and learned how to compare models using cross-validation. I can see how I’d apply those ideas to the comments now. I’d use SQL to pull the relevant records, try different ways of representing the text and compare how well each approach works on held-out examples.
 
